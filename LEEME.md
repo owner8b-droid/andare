@@ -22,7 +22,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 - [x] Fase 2: carrito y pedido por WhatsApp (falta probar el mensaje real en un teléfono)
 - [x] Fase 3: motion base (reveals, hero, marquees con velocidad, def, disco de pedidos)
 - [x] Fase 4: pins (build cenital con avena, galería horizontal)
-- [ ] Fase 5: detalles (arco, wipe, física, cursor)
+- [x] Fase 5: detalles (nombres en arco, wipe del plan, física del cierre, cursor)
 - [ ] Fase 6: QA
 - [ ] Fase 7: entrega
 
@@ -39,6 +39,10 @@ python3 -m http.server 5173   # → http://localhost:5173
 - `js/sections/hero.js`: intro (estado inicial puesto antes de pintar por un script en `<head>`), parallax con mouse y salida con scrub.
 - `js/sections/build.js`: pin del build (escritorio +350 %, móvil +220 %), capas que caen, paso activo, snap a puntos de reposo y panel de avena.
 - `js/sections/gallery.js`: galería horizontal con pin solo en escritorio; en móvil, fila nativa con snap.
+- `js/fx/arc-text.js`: nombres del menú semanal y títulos de tarjetas en arco (SplitText).
+- `js/sections/plan.js`: wipe duotono ↔ color con scrub.
+- `js/sections/end.js`: física con Matter.js (carga diferida). Arrastre en escritorio, toque en móvil; nunca bloquea el scroll; duerme cuando todo está quieto.
+- `js/fx/cursor.js`: solo con mouse. "+ Agregar" sobre las tarjetas; un clic en la tarjeta agrega el plato (no cuenta si seleccionás texto).
 - Con `prefers-reduced-motion` no corre nada de esto: queda el layout estático y el muro de nombres completo.
 
 ## Vendors (copiados de npm, sin CDN)

@@ -6,6 +6,8 @@ import { initHero } from "./sections/hero.js";
 import { initSectionMotion } from "./sections/motion.js";
 import { initBuild } from "./sections/build.js";
 import { initGallery } from "./sections/gallery.js";
+import { initWipe } from "./sections/plan.js";
+import { initCursor } from "./fx/cursor.js";
 
 const { gsap, ScrollTrigger, SplitText, CustomEase, Lenis } = window;
 const root = document.documentElement;
@@ -93,6 +95,20 @@ function bindConfig() {
   document.querySelectorAll("[data-ia-note]").forEach((el) => { el.hidden = !HAY_IA; });
 }
 
+// §6.10: Matter.js se carga solo cuando el cierre se acerca
+function lazyPhysics() {
+  const end = document.querySelector(".s-end");
+  if (!end || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const s = document.createElement("script");
+    s.src = "vendor/matter/matter.min.js";
+    s.onload = () => import("./sections/end.js").then((m) => m.initPhysics({ coarse: matchMedia("(pointer: coarse)").matches }));
+    document.head.append(s);
+  }, { rootMargin: "600px" }).observe(end);
+}
+
 function init() {
   root.classList.remove("no-js");
   root.classList.add("js");
@@ -108,6 +124,9 @@ function init() {
     initBuild({ lenis: () => lenis });
     initGallery({ lenis: () => lenis });
     initSectionMotion();
+    initWipe();
+    if (finePointer) initCursor();
+    lazyPhysics();
   }
   // Fases siguientes: secciones (hero, build, gallery, names, plan, end), carrito y fx.
   if (motion && document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());

@@ -1,6 +1,7 @@
 // Motion base de las secciones (Fase 3): marquees, def, nombres, pedidos, visita y cierre.
 import { marquee } from "../fx/marquee.js";
 import { initReveals, revealLines, revealChars } from "../fx/reveal.js";
+import { arc } from "../fx/arc-text.js";
 
 const { gsap } = window;
 
@@ -17,9 +18,15 @@ export async function initSectionMotion() {
   // Muro de nombres → dos filas en marquee, direcciones opuestas
   const rows = document.querySelector(".names__rows");
   if (rows) {
+    // nombres en arco (§6.8): ∩ en la primera fila, ∪ en la segunda
+    rows.querySelectorAll(".names__row").forEach((row, r) =>
+      row.querySelectorAll(".name").forEach((n) => arc(n, r ? -0.3 : 0.3, { rotate: 9 })));
     rows.classList.add("is-marquee");
     rows.querySelectorAll(".names__track").forEach((t, i) => marquee(t, { dir: i ? 1 : -1, speed: 50 }));
   }
+
+  // títulos de las tarjetas con un arco sutil, por línea
+  document.querySelectorAll(".card__name").forEach((n) => arc(n, 0.12, { rotate: 5, perLine: true }));
 
   await y();
   // ---- reveals por grupo ----

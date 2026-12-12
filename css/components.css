@@ -347,3 +347,31 @@
 .drawer__clear:hover{ color:var(--rosa-texto); }
 
 @media (prefers-reduced-motion:reduce){ .fab.bump{ animation:none; } }
+
+/* ---------- cursor (solo puntero fino, con motion) ---------- */
+.cursor{
+  position:fixed; left:0; top:0; z-index:120; pointer-events:none; opacity:0;
+  transition:opacity .25s var(--ease-out);
+}
+.cursor.is-on{ opacity:1; }
+.cursor.is-hidden{ opacity:0; }
+.cursor::before{
+  content:""; position:absolute; left:-7px; top:-7px; width:14px; height:14px; border-radius:50%;
+  background:var(--verde-osc); box-shadow:0 0 0 2px var(--crema);
+  transition:transform .3s var(--ease-out), opacity .3s var(--ease-out), background-color .3s;
+}
+.cursor[data-on="dark"]::before{ background:var(--lima); box-shadow:0 0 0 2px var(--verde-osc); }
+.cursor.is-hot::before{ transform:scale(2.6); opacity:.35; }
+.cursor.is-card::before{ transform:scale(0); }
+.cursor__label{
+  position:absolute; left:0; top:0; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  padding:12px 18px 11px 14px; border-radius:999px; background:var(--rosa-texto); color:var(--crema);
+  font-family:var(--f-display); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase;
+  box-shadow:0 14px 28px -12px rgb(90 15 50 / .6);
+  transform:translate(-50%,-50%) scale(.3); opacity:0;
+  transition:transform .35s var(--ease-out), opacity .25s var(--ease-out);
+}
+.cursor__label .ico{ width:16px; height:16px; }
+.cursor.is-card .cursor__label{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+.has-cursor-fx .card:not(.card--end) .card__in, .has-cursor-fx .polaroid article{ cursor:pointer; }
+@media (prefers-reduced-motion:reduce){ .cursor{ display:none; } }
