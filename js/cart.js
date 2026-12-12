@@ -292,7 +292,7 @@ export function initCart({ lenis } = {}) {
     const target = focusAfterClose
       || (lastTrigger && document.contains(lastTrigger) && (lastTrigger !== fab || cart.count()) ? lastTrigger : null)
       || (cart.count() ? fab : menuTarget);
-    requestAnimationFrame(() => target?.focus({ preventScroll: target === menuTarget && !focusAfterClose }));
+    requestAnimationFrame(() => target?.focus({ preventScroll: target === menuTarget }));
   });
   dialog.querySelector("[data-cart-clear]").addEventListener("click", () => {
     cart.clear();
@@ -303,7 +303,8 @@ export function initCart({ lenis } = {}) {
     e.preventDefault();
     close(menuTarget);
     const l = getLenis();
-    if (l) l.scrollTo(menuTarget); else menuTarget?.scrollIntoView();
+    l?.start();  // el evento close (que reactiva Lenis) llega después
+    if (l) l.scrollTo(menuTarget, { force: true }); else menuTarget?.scrollIntoView();
   });
   const send = dialog.querySelector("[data-cart-send]");
   send.addEventListener("click", (e) => {

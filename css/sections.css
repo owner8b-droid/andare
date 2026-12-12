@@ -141,7 +141,7 @@
    04 · BUILD (estático en Fase 1; el pin llega en Fase 4)
    ====================================================================== */
 .s-build{ overflow-x:clip; }
-.s-build__pin{
+.build__panel--bowl{
   display:grid; gap:clamp(24px,3vw,40px);
   padding:clamp(96px,11vw,150px) var(--gutter) clamp(48px,6vw,80px);
 }
@@ -160,11 +160,17 @@
 .build__step.is-active{ background:var(--crema); color:var(--verde-osc); box-shadow:0 18px 30px -22px rgb(90 59 30 / .55); }
 .build__step.is-active .build__num{ color:var(--rosa-texto); }
 .build__step.is-active .build__desc{ display:block; }
+/* estado estático (sin pin: reduced motion o sin JS): todos los pasos con su descripción, barra completa */
+.s-build:not(.is-pinned) .build__desc{ display:block; }
+.s-build:not(.is-pinned) .build__fill{ transform:none; }
+.s-build:not(.is-pinned) .build__step.is-active{ background:none; box-shadow:none; }
+.s-build:not(.is-pinned) .build__step{ color:var(--verde-osc); }
+.s-build:not(.is-pinned) .build__num{ color:var(--rosa-texto); }
 .build__bar{ height:8px; border-radius:99px; background:color-mix(in srgb, var(--verde-osc) 14%, transparent); overflow:hidden; margin:10px 16px 0; }
 .build__fill{ display:block; height:100%; width:100%; background:var(--lima); transform-origin:left; transform:scaleX(.2); border-radius:inherit; box-shadow:inset 0 0 0 1.5px var(--verde-osc); }
 .build__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
 @media (min-width:761px){
-  .s-build__pin{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); grid-template-rows:auto 1fr; column-gap:clamp(32px,5vw,80px); align-items:start; }
+  .build__panel--bowl{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); grid-template-rows:auto 1fr; column-gap:clamp(32px,5vw,80px); align-items:start; }
   .build__head{ grid-column:1; }
   .build__side{ grid-column:1; grid-row:2; align-self:end; }
   .build__scene{ grid-column:2; grid-row:1 / span 2; align-self:center; }
@@ -186,6 +192,63 @@
 .avena__buy{ margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
 @media (min-width:761px){
   .build__avena{ grid-template-columns:5fr 7fr; }
+}
+
+/* ---- build con pin (Fase 4): dos paneles en una pantalla; el JS agrega .is-pinned ---- */
+.s-build.is-pinned .s-build__pin{ position:relative; height:100vh; height:100svh; overflow:hidden; }
+.s-build.is-pinned .build__panel{ position:absolute; inset:0; }
+.s-build.is-pinned .build__panel--bowl{
+  padding:calc(var(--topbar-h) + 18px) var(--gutter) 28px; gap:14px;
+  grid-template-rows:auto auto 1fr; align-content:start;
+}
+.s-build.is-pinned .build__title{ font-size:clamp(28px,7.4vw,40px); }
+.s-build.is-pinned .build__scene{ width:min(76vw, 36svh); }
+.s-build.is-pinned .build__step{ padding:8px 14px; }
+.s-build.is-pinned .build__step:not(.is-active){ display:none; }
+.s-build.is-pinned .build__name{ font-size:clamp(26px,7vw,34px); }
+.s-build.is-pinned .build__bar{ margin:8px 0 0; }
+.s-build.is-pinned .build__ctas{ margin-top:10px; gap:8px; }
+.s-build.is-pinned .build__ctas .btn{ min-height:46px; font-size:12px; padding:0 16px; }
+.build__ctas{ transition:opacity .4s var(--ease-out); }
+.s-build.is-pinned:not(.is-done) .build__ctas:not(:focus-within):not(:hover){ opacity:.55; }
+.s-build.is-pinned.is-done .build__ctas .btn{ animation:cta-pop .5s var(--ease-out) both; }
+.s-build.is-pinned.is-done .build__ctas .btn + .btn{ animation-delay:.08s; }
+@keyframes cta-pop{ 0%{ transform:scale(1); } 40%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
+.s-build.is-pinned .build__panel--avena{
+  display:grid; align-content:center; grid-template-rows:max-content max-content;
+  padding:calc(var(--topbar-h) + 12px) var(--gutter) 96px; gap:16px;
+}
+@media (max-width:760px) and (max-height:760px){ .s-build.is-pinned .avena__media{ display:none; } }
+.s-build.is-pinned .avena__media{ width:min(52vw, 26svh); }
+.s-build.is-pinned .avena__title{ font-size:clamp(28px,7vw,40px); }
+@media (min-width:761px){
+  .s-build.is-pinned .build__panel--bowl{
+    grid-template-rows:auto 1fr; padding:calc(var(--topbar-h) + 28px) var(--gutter) 40px; column-gap:clamp(32px,5vw,80px);
+  }
+  .s-build.is-pinned .build__title{ font-size:clamp(36px,4.4vw,68px); }
+  .s-build.is-pinned .build__scene{ width:min(44vw, 72svh); align-self:center; }
+  .s-build.is-pinned .build__step:not(.is-active){ display:grid; }
+  .s-build.is-pinned .build__name{ font-size:clamp(24px,2.5vw,40px); }
+  .s-build.is-pinned .build__ctas .btn{ min-height:50px; font-size:13px; padding:0 22px; }
+  .s-build.is-pinned .build__panel--avena{ grid-template-columns:5fr 7fr; padding-block:calc(var(--topbar-h) + 24px) 40px; }
+  .s-build.is-pinned .avena__media{ width:min(34vw, 62svh); }
+  .s-build.is-pinned .avena__title{ font-size:clamp(34px,4vw,64px); }
+}
+
+/* ---- galería con pin horizontal (solo escritorio con motion) ---- */
+.s-gallery.is-pinned{ padding-block:0; }
+.s-gallery.is-live .card, .s-gallery.is-live .gallery__track{ will-change:transform; }
+.s-build.is-live .build__panel, .s-build.is-live .build__scene img{ will-change:transform; }
+.s-gallery.is-pinned .s-gallery__pin{ height:100vh; height:100svh; display:flex; flex-direction:column; justify-content:safe center; overflow:hidden; padding-top:var(--topbar-h); }
+.s-gallery.is-pinned .gallery__track{ overflow:visible; scroll-snap-type:none; width:max-content; margin-top:8px; padding:40px calc(var(--gutter) * 2) 36px var(--gutter); }
+.s-gallery.is-pinned .gallery__head .display{ font-size:clamp(36px,4.6vw,72px); }
+.s-gallery.is-pinned .gallery__hint{ margin-top:10px; }
+.s-gallery.is-pinned .card{ flex-basis:max(200px, min(18vw, calc((100svh - 530px) * .8))); transform:translateY(calc(var(--y,0) * .5)) rotate(var(--r,0deg)); }
+.s-gallery.is-pinned .card__num{ font-size:clamp(38px,3.4vw,54px); }
+.s-gallery.is-pinned .card__name{ font-size:clamp(34px,3.2vw,50px); }
+@media (max-height:800px){
+  .s-gallery.is-pinned .gallery__hint, .s-gallery.is-pinned .card__desc{ display:none; }
+  .s-gallery.is-pinned .card{ flex-basis:max(180px, min(16vw, calc((100svh - 410px) * .8))); }
 }
 
 /* ======================================================================

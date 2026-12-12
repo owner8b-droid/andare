@@ -4,6 +4,8 @@ import { renderAll } from "./render.js";
 import { initCart } from "./cart.js";
 import { initHero } from "./sections/hero.js";
 import { initSectionMotion } from "./sections/motion.js";
+import { initBuild } from "./sections/build.js";
+import { initGallery } from "./sections/gallery.js";
 
 const { gsap, ScrollTrigger, SplitText, CustomEase, Lenis } = window;
 const root = document.documentElement;
@@ -103,6 +105,8 @@ function init() {
   if (motion && !reduce) {
     root.classList.add("has-motion");
     initHero({ finePointer });
+    initBuild({ lenis: () => lenis });
+    initGallery({ lenis: () => lenis });
     initSectionMotion();
   }
   // Fases siguientes: secciones (hero, build, gallery, names, plan, end), carrito y fx.
