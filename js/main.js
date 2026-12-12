@@ -1,5 +1,6 @@
 // ANDARE: arranque. Lenis + GSAP, tema de la topbar e init de secciones.
 import { CONFIG, HAY_IA } from "./data.js";
+import { renderAll } from "./render.js";
 
 const { gsap, ScrollTrigger, SplitText, CustomEase, Lenis } = window;
 const root = document.documentElement;
@@ -79,6 +80,10 @@ function bindConfig() {
     const url = CONFIG[a.dataset.configHref];
     if (url) a.href = url; else a.hidden = true;  // URL null → no se muestra
   });
+  document.querySelectorAll("[data-config-text]").forEach((el) => {
+    const v = CONFIG[el.dataset.configText];
+    if (v) el.textContent = v;  // null → queda el texto por defecto
+  });
   document.querySelectorAll("[data-ia-note]").forEach((el) => { el.hidden = !HAY_IA; });
 }
 
@@ -86,6 +91,7 @@ function init() {
   root.classList.remove("no-js");
   root.classList.add("js");
   if (finePointer) root.classList.add("has-cursor");
+  renderAll();
   bindConfig();
   const motion = initMotion();
   initTopbarTheme(motion);

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <clipPath id="vs-cup"><path d="M150 250 L450 250 L418 712 Q416 740 388 740 L212 740 Q184 740 182 712 Z"/></clipPath>
+  </defs>
+  <ellipse cx="300" cy="752" rx="190" ry="26" fill="#5A3B1E" opacity=".16"/>
+  <!-- capas dentro del vaso -->
+  <g clip-path="url(#vs-cup)">
+    <rect x="120" y="250" width="360" height="500" fill="#EFE6D2"/>
+    <!-- avena base -->
+    <path d="M120 560 Q200 548 300 562 T480 556 V760 H120 Z" fill="#D9B98A"/>
+    <g fill="#C49A63">
+      <ellipse cx="200" cy="640" rx="14" ry="6" transform="rotate(-20 200 640)"/>
+      <ellipse cx="262" cy="690" rx="13" ry="6" transform="rotate(15 262 690)"/>
+      <ellipse cx="340" cy="628" rx="15" ry="6" transform="rotate(30 340 628)"/>
+      <ellipse cx="392" cy="690" rx="12" ry="5" transform="rotate(-10 392 690)"/>
+      <ellipse cx="300" cy="600" rx="12" ry="5" transform="rotate(5 300 600)"/>
+      <ellipse cx="226" cy="590" rx="11" ry="5" transform="rotate(40 226 590)"/>
+      <ellipse cx="360" cy="580" rx="11" ry="5" transform="rotate(-35 360 580)"/>
+    </g>
+    <!-- capa de fresa -->
+    <path d="M120 470 Q210 456 300 474 T480 464 V566 Q400 552 300 564 T120 562 Z" fill="#E5337E"/>
+    <path d="M120 500 Q220 490 300 504 T480 496 V520 Q390 510 300 522 T120 516 Z" fill="#C2185B" opacity=".55"/>
+    <!-- yogur -->
+    <path d="M120 360 Q210 344 300 362 T480 352 V474 Q400 458 300 474 T120 470 Z" fill="#F6F3E8"/>
+    <g fill="#22401A" opacity=".55">
+      <circle cx="210" cy="410" r="3.5"/><circle cx="252" cy="430" r="3"/><circle cx="318" cy="404" r="3.5"/>
+      <circle cx="372" cy="436" r="3"/><circle cx="286" cy="446" r="3"/><circle cx="398" cy="398" r="3"/>
+    </g>
+    <!-- brillo del vidrio -->
+    <path d="M178 270 L198 270 L222 720 L206 720 Z" fill="#fff" opacity=".45"/>
+    <path d="M412 270 L424 270 L404 640 L394 640 Z" fill="#fff" opacity=".25"/>
+  </g>
+  <!-- borde del vaso -->
+  <path d="M150 250 L450 250 L418 712 Q416 740 388 740 L212 740 Q184 740 182 712 Z" fill="none" stroke="#22401A" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+  <ellipse cx="300" cy="250" rx="150" ry="22" fill="#F6F3E8" stroke="#22401A" stroke-width="5" opacity=".9"/>
+  <!-- granola arriba -->
+  <g>
+    <path d="M168 252 Q170 214 206 210 Q222 184 256 196 Q282 170 316 190 Q350 176 372 202 Q414 204 430 246 Q300 272 168 252 Z" fill="#B98A4E"/>
+    <g fill="#8E6232">
+      <circle cx="214" cy="232" r="11"/><circle cx="262" cy="214" r="12"/><circle cx="326" cy="214" r="10"/>
+      <circle cx="388" cy="230" r="11"/><circle cx="296" cy="240" r="9"/><circle cx="356" cy="246" r="8"/>
+    </g>
+    <g fill="#D9B98A"><circle cx="240" cy="226" r="6"/><circle cx="350" cy="214" r="6"/><circle cx="410" cy="240" r="5"/></g>
+  </g>
+  <!-- fresas -->
+  <g>
+    <path d="M330 150 Q392 120 420 168 Q436 214 380 240 Q330 254 312 206 Q300 170 330 150 Z" fill="#E03A4E"/>
+    <path d="M330 150 Q392 120 420 168 Q392 150 350 168 Q324 182 312 206 Q300 170 330 150 Z" fill="#F0606F"/>
+    <g fill="#F6E27A"><circle cx="350" cy="190" r="3.5"/><circle cx="378" cy="206" r="3.5"/><circle cx="392" cy="180" r="3.5"/><circle cx="364" cy="222" r="3.5"/><circle cx="340" cy="214" r="3"/></g>
+    <path d="M396 132 Q424 118 436 140 Q418 136 408 152 Q404 136 396 132 Z" fill="#3D6B2A"/>
+    <path d="M412 142 Q440 150 432 176 Q422 158 404 158 Z" fill="#A3C83C"/>
+  </g>
+  <g>
+    <path d="M208 178 Q248 160 268 196 Q278 230 238 244 Q200 252 190 220 Q184 192 208 178 Z" fill="#C81E3C"/>
+    <path d="M208 178 Q248 160 268 196 Q244 186 220 196 Q200 206 190 220 Q184 192 208 178 Z" fill="#E03A4E"/>
+    <g fill="#F6E27A"><circle cx="222" cy="210" r="3"/><circle cx="244" cy="222" r="3"/><circle cx="236" cy="200" r="3"/></g>
+  </g>
+  <!-- hojita de menta -->
+  <path d="M286 150 Q316 112 344 126 Q328 162 286 150 Z" fill="#3D6B2A"/>
+  <path d="M290 148 Q312 132 336 128" fill="none" stroke="#A3C83C" stroke-width="3" stroke-linecap="round"/>
+</svg>

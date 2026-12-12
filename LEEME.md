@@ -18,7 +18,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 
 ## Estado por fase
 - [x] Fase 0: base (estructura, vendors, fuentes, tokens, Lenis + GSAP, topbar con tema)
-- [ ] Fase 1: layout estático de las 10 secciones
+- [x] Fase 1: layout estático de las 10 secciones (contenido desde `data.js`, olas, estampilla, sello)
 - [ ] Fase 2: carrito y pedido por WhatsApp
 - [ ] Fase 3: motion base
 - [ ] Fase 4: pins (build y galería)
@@ -55,6 +55,13 @@ Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
 - [ ] Logo original en alta (SVG o PNG grande) → `assets/brand/logo.png` (hoy: `logo-placeholder.svg`)
 - [ ] Re-muestrear la paleta del logo original y volver a medir contraste
 - [ ] Aprobación del copy *(propuesto)*: definición de diccionario, "RICO DE VERDAD.", "¡A COMEEER!"
+
+## Placeholders actuales
+- **Fotos** (`img/*`): bloque de color con ilustración de línea y el nombre de archivo final con su medida. Los dibuja `js/render.js` (`media()`).
+  Cuando subas una foto, guardala como `assets/img/<nombre>-600.webp` y `-1200.webp` y agregá `"img/<nombre>"` a `ASSETS_LISTOS` en `js/render.js`.
+- **Recortes** (`cut/*`): ilustraciones SVG propias en `assets/cut/*.svg` (bowl del hero, capas cenitales del build, ingredientes).
+  Al reemplazarlas por recortes reales en WebP, cambiá la extensión en `index.html`.
+- **Íconos, motivo, flor-sol, mapa y dibujos de línea:** `assets/svg/` (originales, no son placeholders).
 
 ## Assets pendientes (IA para reemplazar por fotos reales)
 Todos los ítems con `ia:true` en `js/data.js`. Mientras quede alguno, el footer muestra "Imágenes de referencia".

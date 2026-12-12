@@ -48,70 +48,354 @@
     </a>
   </header>
 
+  <!-- filtro duotono verde/crema para el wipe del plan -->
+  <svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <filter id="duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.133 0.965"/>
+        <feFuncG type="table" tableValues="0.251 0.953"/>
+        <feFuncB type="table" tableValues="0.102 0.910"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
   <main id="contenido">
-    <!-- Fase 0: esqueleto de las 10 secciones con su tema, para probar la topbar. -->
-    <section id="inicio" class="section s-hero stub" data-theme="verde" aria-labelledby="t-hero">
-      <p class="stub__meta">01 · s-hero · verde</p>
-      <div class="specimen">
-        <p class="kicker">Comida saludable · Y variada · Paraíso · Cartago</p>
-        <h1 id="t-hero" class="display h1">Andare</h1>
-        <p class="cond price num">Chicken Fit ₡3.900 · Pack Easy ₡22.000</p>
-        <p class="script sig">comé rico, sentite bien</p>
-        <p>Alimentarte bien también puede ser delicioso, accesible y práctico.</p>
+
+    <!-- ===== 01 · HERO ===== -->
+    <section id="inicio" class="section s-hero" data-theme="verde" aria-labelledby="t-hero">
+      <div class="hero__motif" aria-hidden="true"></div>
+      <ul class="hero__nav kicker" role="list">
+        <li>Comida saludable</li>
+        <li>Y variada</li>
+        <li>Paraíso · Cartago</li>
+      </ul>
+
+      <div class="hero__stage">
+        <div class="hero__layer hero__layer--back" aria-hidden="true">
+          <img class="ing ing--aguacate" src="assets/cut/aguacate.svg" alt="" width="600" height="600">
+          <img class="ing ing--brocoli" src="assets/cut/brocoli.svg" alt="" width="600" height="600">
+          <img class="ing ing--garbanzo" src="assets/cut/garbanzo.svg" alt="" width="600" height="600">
+          <img class="ing ing--granola" src="assets/cut/granola.svg" alt="" width="600" height="600">
+        </div>
+
+        <h1 id="t-hero" class="hero__word">
+          <span class="visually-hidden">ANDARE, comida saludable y variada en Paraíso de Cartago</span>
+          <span class="hero__letters" aria-hidden="true"><span>A</span><span>N</span><span>D</span><span>A</span><span>R</span><span>E</span></span>
+        </h1>
+
+        <img class="hero__bowl" src="assets/cut/bowl-hero.svg" alt="Bowl con arroz, pollo mechado, aguacate, tomate y vegetales" width="1400" height="1100" fetchpriority="high">
+
+        <div class="hero__layer hero__layer--front" aria-hidden="true">
+          <img class="ing ing--tomate" src="assets/cut/tomate.svg" alt="" width="600" height="600">
+          <img class="ing ing--fresa" src="assets/cut/fresa.svg" alt="" width="600" height="600">
+          <img class="ing ing--albahaca" src="assets/cut/albahaca.svg" alt="" width="600" height="600">
+          <img class="ing ing--limon" src="assets/cut/limon.svg" alt="" width="600" height="600">
+        </div>
+
+        <div class="stamp hero__stamp" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="stamp-c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#stamp-c" textLength="485">COMIDA SALUDABLE · Y VARIADA · ¡A COMER! ·</textPath></text>
+          </svg>
+          <img class="stamp__icon" src="assets/svg/flor-sol.svg" alt="" width="120" height="120">
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__lema">Comé rico, sentite bien y disfrutá.</p>
+        <div class="hero__order">
+          <p class="kicker">Pedidos anticipados · Entrega a domicilio</p>
+          <p class="script hero__script">¡Reservá tu almuerzo!</p>
+          <a class="hero__wa press" data-wa="¡Hola ANDARE! Quiero reservar mi almuerzo." href="https://wa.me/50671860485" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-whatsapp"/></svg>
+            <span>WhatsApp <b class="num">7186-0485</b></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section s-marquee stub" data-theme="verde" aria-label="Lo que hacemos">
-      <p class="stub__meta">02 · s-marquee · verde</p>
+    <!-- ===== 02 · MARQUEE ===== -->
+    <section class="section s-marquee" data-theme="verde" aria-label="Lo que cocinamos">
+      <p class="visually-hidden">Bowls, desayunos, meal prep, avena y loncheras. Comé rico, sentite bien, cuidate sin complicarte.</p>
+      <div class="band band--lima" aria-hidden="true">
+        <div class="band__track" data-band>
+          <span class="band__item"><svg class="ico"><use href="assets/svg/iconos.svg#i-bowl"/></svg>Bowls</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-flor"/></svg>
+          <span class="band__item"><svg class="ico"><use href="assets/svg/iconos.svg#i-desayuno"/></svg>Desayunos</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-flor"/></svg>
+          <span class="band__item"><svg class="ico"><use href="assets/svg/iconos.svg#i-recipiente"/></svg>Meal prep</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-flor"/></svg>
+          <span class="band__item"><svg class="ico"><use href="assets/svg/iconos.svg#i-avena"/></svg>Avena</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-flor"/></svg>
+          <span class="band__item"><svg class="ico"><use href="assets/svg/iconos.svg#i-lonchera"/></svg>Loncheras</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-flor"/></svg>
+        </div>
+      </div>
+      <div class="band band--crema" aria-hidden="true">
+        <div class="band__track" data-band>
+          <span class="band__item">Comé rico</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+          <span class="band__item">Sentite bien</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+          <span class="band__item">Cuidate sin complicarte</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+          <span class="band__item">Solo comé bien</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+        </div>
+      </div>
     </section>
 
-    <section class="section s-def stub" data-theme="crema" aria-labelledby="t-def">
-      <p class="stub__meta">03 · s-def · crema</p>
-      <p class="kicker">Verbo · casi italiano</p>
-      <h2 id="t-def" class="display">Andare</h2>
+    <!-- ===== 03 · DEFINICIÓN ===== -->
+    <section id="andare" class="section s-def edge-wave" data-theme="crema" aria-labelledby="t-def">
+      <div class="def__grid wrap">
+        <article class="stamp-card def__card">
+          <h2 id="t-def" class="display def__word">Andare</h2>
+          <p class="def__pron"><span class="cond">[an·DA·re]</span> <span class="def__pos">verbo</span> • <span class="script def__casi">casi italiano</span></p>
+          <p class="def__body">Dícese de la comida que llega lista, sabe a casa y no te pide sacrificar nada. Empieza con “solo un almuerzo” y termina con el menú de la semana apartado, un vasito de avena para la tarde y la extraña sensación de comer rico <strong>sin culpa</strong>.</p>
+          <p class="def__syn"><b>Sinónimos:</b> almuerzo resuelto, semana organizada, comer rico sin complicarse.</p>
+          <p class="script def__sig">comé rico, sentite bien</p>
+        </article>
+        <figure class="def__photo def__photo--a" data-media="chicken-bowl" data-alt="Chicken Bowl de ANDARE"></figure>
+        <figure class="def__photo def__photo--b" data-media="avena-frutos-rojos" data-alt="Vasito de avena con frutos rojos"></figure>
+      </div>
     </section>
 
-    <section class="section s-build stub" data-theme="rosa" aria-labelledby="t-build">
-      <p class="stub__meta">04 · s-build · rosa-suave</p>
-      <p class="kicker">Bowls · Almuerzos</p>
-      <h2 id="t-build" class="display">Un bowl Andare, así de simple.</h2>
+    <!-- ===== 04 · BUILD ===== -->
+    <section id="bowls" class="section s-build edge-wave" data-theme="rosa" aria-labelledby="t-build">
+      <div class="s-build__pin">
+        <header class="build__head">
+          <p class="kicker">Bowls · Almuerzos</p>
+          <h2 id="t-build" class="display build__title">Un bowl Andare, así de simple.</h2>
+        </header>
+
+        <div class="build__scene" aria-hidden="true">
+          <img class="build__bowl" src="assets/cut/bowl-vacio.svg" alt="" width="1200" height="1200">
+          <img class="build__layer" src="assets/cut/capa-base.svg" alt="" width="1200" height="1200">
+          <img class="build__layer" src="assets/cut/capa-proteina.svg" alt="" width="1200" height="1200">
+          <img class="build__layer" src="assets/cut/capa-vegetales.svg" alt="" width="1200" height="1200">
+          <img class="build__layer" src="assets/cut/capa-semillas.svg" alt="" width="1200" height="1200">
+          <img class="build__layer" src="assets/cut/capa-salsa.svg" alt="" width="1200" height="1200">
+        </div>
+
+        <div class="build__side">
+          <ol class="build__steps" role="list">
+            <li class="build__step is-active"><span class="build__num cond num">01</span><span class="build__name cond">La base</span><span class="build__desc">Arroz o el carbohidrato que elijás.</span></li>
+            <li class="build__step"><span class="build__num cond num">02</span><span class="build__name cond">La proteína</span><span class="build__desc">Pollo mechado, o garbanzos y lentejas.</span></li>
+            <li class="build__step"><span class="build__num cond num">03</span><span class="build__name cond">Los vegetales</span><span class="build__desc">Frescos, variados, del día.</span></li>
+            <li class="build__step"><span class="build__num cond num">04</span><span class="build__name cond">Las semillas</span><span class="build__desc">El toque crocante.</span></li>
+            <li class="build__step"><span class="build__num cond num">05</span><span class="build__name cond">¡La salsa de la casa!</span><span class="build__desc">Lista. A comer.</span></li>
+          </ol>
+          <div class="build__bar" aria-hidden="true"><span class="build__fill"></span></div>
+          <div class="build__ctas">
+            <button class="btn btn--verde press" type="button" data-add="chicken-bowl"><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-mas"/></svg><span>Agregar Chicken Bowl</span><span class="btn__price cond num">₡4.200</span></button>
+            <button class="btn btn--crema press" type="button" data-add="green-bowl"><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-mas"/></svg><span>Agregar Green Bowl</span><span class="btn__price cond num">₡3.600</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="build__avena wrap" data-avena>
+        <figure class="avena__media" data-avena-media></figure>
+        <div class="avena__text">
+          <p class="kicker">Desayunos</p>
+          <h3 class="display avena__title">Misma idea, para el desayuno</h3>
+          <p class="avena__name cond">El vasito de avena</p>
+          <fieldset class="chips" data-avena-chips>
+            <legend class="chips__legend">Elegí el sabor</legend>
+          </fieldset>
+          <p class="avena__desc" data-avena-desc aria-live="polite"></p>
+          <div class="avena__buy">
+            <span class="price-pill price-pill--big cond num" data-avena-price></span>
+            <button class="btn btn--verde press" type="button" data-avena-add data-add=""><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-mas"/></svg><span>Agregar</span><span class="visually-hidden"></span></button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section s-gallery stub" data-theme="crema" aria-labelledby="t-gallery">
-      <p class="stub__meta">05 · s-gallery · crema</p>
-      <p class="kicker">Menú Andare</p>
-      <h2 id="t-gallery" class="display">Rico de verdad.</h2>
+    <!-- ===== 05 · GALERÍA ===== -->
+    <section id="menu" class="section s-gallery edge-wave" data-theme="crema" aria-labelledby="t-gallery">
+      <div class="s-gallery__pin">
+        <p class="gallery__ghost" aria-hidden="true">Saludable</p>
+        <header class="gallery__head wrap">
+          <p class="kicker">Menú Andare</p>
+          <h2 id="t-gallery" class="display">Rico de verdad.</h2>
+          <p class="gallery__hint">Almuerzos y desayunos. Agregá lo que querás y te armamos el pedido para WhatsApp.</p>
+        </header>
+        <ol class="gallery__track" role="list" data-render="gallery"></ol>
+      </div>
     </section>
 
-    <section class="section s-names stub" data-theme="verde" aria-labelledby="t-names">
-      <p class="stub__meta">06 · s-names · verde</p>
-      <p class="kicker">Menú semanal</p>
-      <h2 id="t-names" class="display">Veinte nombres, un solo consejo:</h2>
+    <!-- ===== 06 · NOMBRES ===== -->
+    <section id="semanal" class="section s-names edge-wave" data-theme="verde" aria-labelledby="t-names" data-names>
+      <header class="names__head wrap">
+        <p class="kicker">Menú semanal</p>
+        <h2 id="t-names" class="display">Veinte nombres, un solo consejo:</h2>
+      </header>
+      <ul class="visually-hidden" data-semanal-list></ul>
+      <div class="names__rows" aria-hidden="true">
+        <div class="names__row" data-names-row="1"></div>
+        <div class="names__row names__row--rev" data-names-row="2"></div>
+      </div>
+      <div class="names__cta wrap">
+        <p class="display names__big">¡Pedí con tiempo!</p>
+        <div class="names__side">
+          <p>El menú rota cada semana. Preguntá por el de esta semana por WhatsApp.</p>
+          <a class="btn btn--lima press" data-wa="¡Hola ANDARE! ¿Cuál es el menú de esta semana?" href="https://wa.me/50671860485" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-whatsapp"/></svg><span>Ver el menú de la semana</span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section class="section s-plan stub" data-theme="crema" aria-labelledby="t-plan">
-      <p class="stub__meta">07 · s-plan · crema</p>
-      <p class="kicker">Sinónimo: semana resuelta</p>
-      <h2 id="t-plan" class="display">Meal prep y packs</h2>
+    <!-- ===== 07 · PLAN ===== -->
+    <section id="plan" class="section s-plan edge-wave" data-theme="crema" aria-labelledby="t-plan">
+      <header class="plan__head wrap">
+        <p class="kicker">Sinónimo: semana resuelta</p>
+        <h2 id="t-plan" class="script plan__script">no necesitás comer menos, solo comer bien</h2>
+      </header>
+
+      <figure class="wipe wrap">
+        <div class="wipe__frame">
+          <div class="wipe__under" data-media="mealprep" data-alt="Recipientes de meal prep, versión ilustrada en verde y crema"></div>
+          <div class="wipe__over" data-media="mealprep" data-alt="Recipientes de meal prep con proteínas, arroz y vegetales"></div>
+          <span class="wipe__divider" aria-hidden="true"><span class="wipe__knob"><svg class="ico"><use href="assets/svg/iconos.svg#i-flecha"/></svg></span></span>
+          <span class="wipe__tag wipe__tag--l cond">Así lo pensamos</span>
+          <span class="wipe__tag wipe__tag--r cond">Así te llega</span>
+        </div>
+      </figure>
+
+      <div class="plan__block plan__packs wrap">
+        <div class="plan__intro">
+          <h3 class="display plan__h">Packs</h3>
+          <p>Combos listos para la semana. <span class="plan__note">Precios sujetos a confirmación por WhatsApp.</span></p>
+        </div>
+        <ul class="packs" role="list" data-render="packs"></ul>
+      </div>
+
+      <div class="plan__block plan__mealprep wrap">
+        <div class="plan__intro">
+          <h3 class="display plan__h">Meal prep por kilo</h3>
+          <p>Proteínas, cerdo y arroces listos para calentar. Marcá cuántos kilos querés de cada uno. <span class="plan__note">Precios sujetos a confirmación por WhatsApp.</span></p>
+        </div>
+        <div class="mealprep" data-render="mealprep"></div>
+      </div>
+
+      <div class="loncheras wrap">
+        <div class="loncheras__in">
+          <figure class="loncheras__media" data-media="loncheras" data-alt="Lonchera infantil con fruta, sándwich y vegetales"></figure>
+          <div class="loncheras__text">
+            <p class="kicker">Loncheras infantiles saludables</p>
+            <h3 class="display loncheras__title">Ricas, nutritivas y listas para llevar</h3>
+            <a class="btn btn--lima press" data-wa="¡Hola ANDARE! Quiero consultar por las loncheras infantiles." href="https://wa.me/50671860485" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-whatsapp"/></svg><span>Consultá por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan__block nutri wrap">
+        <h3 class="display plan__h">Plan nutricional</h3>
+        <ul class="nutri__list" role="list">
+          <li><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-calendario"/></svg><span>Menú semanal preparado</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-balanza"/></svg><span>Menú personalizado</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-recipiente"/></svg><span>Packs listos para calentar</span></li>
+        </ul>
+        <a class="link-arrow" data-wa="¡Hola ANDARE! Quiero información del plan nutricional." href="https://wa.me/50671860485" target="_blank" rel="noopener">Pedí información por WhatsApp <svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-flecha"/></svg></a>
+      </div>
+
+      <div class="plan__block como wrap">
+        <h3 class="display plan__h">Así de fácil</h3>
+        <ol class="como__steps" role="list">
+          <li><span class="como__n cond num" aria-hidden="true">1</span><span class="como__t cond">Marcás lo que querés</span></li>
+          <li><span class="como__n cond num" aria-hidden="true">2</span><span class="como__t cond">Se arma tu pedido en WhatsApp</span></li>
+          <li><span class="como__n cond num" aria-hidden="true">3</span><span class="como__t cond">Te llega a tu casa u oficina</span></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="section s-pedidos stub" data-theme="lima" aria-labelledby="t-pedidos">
-      <p class="stub__meta">08 · s-pedidos · lima</p>
-      <p class="kicker">La cocina recibe pedidos</p>
-      <h2 id="t-pedidos" class="display">Pedidos</h2>
+    <!-- ===== 08 · PEDIDOS ===== -->
+    <section id="pedidos" class="section s-pedidos edge-wave" data-theme="lima" aria-labelledby="t-pedidos">
+      <div class="pedidos__in wrap">
+        <div class="pedidos__text">
+          <svg class="ico pedidos__clock" aria-hidden="true"><use href="assets/svg/iconos.svg#i-reloj"/></svg>
+          <p class="kicker">La cocina recibe pedidos</p>
+          <h2 id="t-pedidos" class="display pedidos__title">Pedidos</h2>
+          <dl class="pedidos__rows">
+            <div class="pedidos__row"><dt>Anticipados</dt><dd><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-flecha"/></svg>Por WhatsApp</dd></div>
+            <div class="pedidos__row"><dt>A domicilio</dt><dd><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-flecha"/></svg>Costo adicional</dd></div>
+            <div class="pedidos__row"><dt>Por app</dt><dd><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-flecha"/></svg>Uber Eats · PedidosYa</dd></div>
+          </dl>
+          <div data-render="horario"></div>
+          <p class="script pedidos__script">cuidate sin complicarte</p>
+        </div>
+        <div class="pedidos__disc" aria-hidden="true">
+          <div class="disc">
+            <img class="disc__vaso" src="assets/cut/vasito.svg" alt="" width="600" height="800" loading="lazy">
+            <img class="disc__bowl" src="assets/cut/bowl-hero.svg" alt="" width="1400" height="1100" loading="lazy">
+            <img class="disc__ing" src="assets/cut/fresa.svg" alt="" width="600" height="600" loading="lazy">
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section s-visit stub" data-theme="verde" aria-labelledby="t-visit">
-      <p class="stub__meta">09 · s-visit · verde</p>
-      <p class="kicker">Andare, desde</p>
-      <h2 id="t-visit" class="display">Paraíso de Cartago</h2>
+    <!-- ===== 09 · VISITA ===== -->
+    <section id="visita" class="section s-visit edge-wave" data-theme="verde" aria-labelledby="t-visit">
+      <div class="band band--loc" aria-hidden="true">
+        <div class="band__track" data-band>
+          <span class="band__item">Paraíso</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+          <span class="band__item">Cartago</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+          <span class="band__item">¡Acá estamos!</span><svg class="ico band__sep"><use href="assets/svg/iconos.svg#i-asterisco"/></svg>
+        </div>
+      </div>
+      <div class="visit__grid wrap">
+        <div class="visit__info">
+          <p class="kicker">Andare, desde</p>
+          <h2 id="t-visit" class="display visit__title">Paraíso de Cartago</h2>
+          <p class="visit__addr">
+            <svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-pin"/></svg>
+            <span data-config-text="direccion">Paraíso, Cartago</span>
+          </p>
+          <div class="visit__btns" data-render="visit-btns"></div>
+          <ul class="pilares" role="list" data-render="pilares" aria-label="Lo que nos importa"></ul>
+        </div>
+        <div class="visit__map">
+        <figure class="map" data-render="mapa">
+          <span class="map__label map__label--centro cond">Paraíso</span>
+          <span class="map__label map__label--cartago cond">hacia Cartago</span>
+          <span class="map__label map__label--turrialba cond">hacia Turrialba</span>
+          <span class="map__label map__label--orosi cond">hacia Orosi</span>
+          <span class="map__pin" aria-hidden="true"><svg class="ico"><use href="assets/svg/iconos.svg#i-pin"/></svg></span>
+          <span class="map__aca script" aria-hidden="true">¡Acá!</span>
+          <figcaption class="visually-hidden">Mapa ilustrado de Paraíso de Cartago. Ubicación aproximada: la dirección exacta se confirma por WhatsApp.</figcaption>
+        </figure>
+        <a class="btn btn--verde press map__btn" data-config-href="mapsUrl" href="#" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-pin"/></svg><span>Cómo llegar</span><span class="visually-hidden"> (abre Google Maps)</span>
+        </a>
+        </div>
+      </div>
     </section>
 
-    <section class="section s-end stub" data-theme="verde" aria-labelledby="t-end">
-      <p class="stub__meta">10 · s-end · verde</p>
-      <h2 id="t-end" class="display">¡A comeeer!</h2>
-      <p><small data-ia-note>Imágenes de referencia</small> · © 2026 ANDARE · Sitio por Structura</p>
+    <!-- ===== 10 · FINAL ===== -->
+    <section id="final" class="section s-end" data-theme="verde" aria-labelledby="t-end">
+      <div class="end__top wrap">
+        <div class="end__card" data-render="apps"></div>
+        <p class="script end__trad">Traducción: ¡andá a comer!</p>
+      </div>
+      <h2 id="t-end" class="display end__big"><span>¡A</span> <span>comeeer!</span></h2>
+      <div class="end__pile" aria-hidden="true">
+        <img src="assets/cut/aguacate.svg" alt="" style="--x:6%;--r:-18deg;--s:1.1" loading="lazy">
+        <img src="assets/cut/tomate.svg" alt="" style="--x:19%;--r:12deg;--s:.7" loading="lazy">
+        <img src="assets/cut/fresa.svg" alt="" style="--x:30%;--r:-8deg;--s:.8" loading="lazy">
+        <img src="assets/cut/garbanzo.svg" alt="" style="--x:41%;--r:30deg;--s:.55" loading="lazy">
+        <img src="assets/cut/aguacate.svg" alt="" style="--x:52%;--r:22deg;--s:1" loading="lazy">
+        <img src="assets/cut/limon.svg" alt="" style="--x:64%;--r:-25deg;--s:.8" loading="lazy">
+        <img src="assets/cut/tomate.svg" alt="" style="--x:74%;--r:-4deg;--s:.75" loading="lazy">
+        <img src="assets/cut/fresa.svg" alt="" style="--x:84%;--r:16deg;--s:.85" loading="lazy">
+        <img src="assets/cut/garbanzo.svg" alt="" style="--x:93%;--r:-12deg;--s:.6" loading="lazy">
+      </div>
     </section>
   </main>
+
+  <footer class="footer" data-theme="verde">
+    <div class="footer__in wrap">
+      <img class="footer__logo" src="assets/brand/logo-placeholder.svg" alt="ANDARE" width="72" height="72" loading="lazy">
+      <ul class="footer__links" role="list">
+        <li><a href="https://www.instagram.com/an_da.re/" data-config-href="instagram" target="_blank" rel="noopener">@an_da.re</a></li>
+        <li><a data-wa="" href="https://wa.me/50671860485" target="_blank" rel="noopener">WhatsApp 7186-0485</a></li>
+      </ul>
+      <p class="footer__legal">© 2026 ANDARE · <span data-ia-note>Imágenes de referencia · </span>Sitio por Structura</p>
+    </div>
+  </footer>
 </body>
 </html>

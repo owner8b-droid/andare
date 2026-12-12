@@ -11,7 +11,7 @@ body{
 img,svg,video,canvas{ display:block; max-width:100%; }
 img{ height:auto; }
 h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{ margin:0; }
-ul[role="list"],ol[role="list"]{ list-style:none; padding:0; }
+:where(ul,ol)[role="list"]{ list-style:none; padding:0; }
 a{ color:inherit; }
 button,input,select,textarea{ font:inherit; color:inherit; }
 button{ cursor:pointer; }
@@ -66,3 +66,9 @@ button{ cursor:pointer; }
     transition-duration:.001ms!important; scroll-behavior:auto!important;
   }
 }
+
+[hidden]{ display:none!important; }
+html{ scrollbar-color:var(--verde) var(--crema-fondo); }
+input,textarea{ caret-color:var(--rosa-texto); }
+a{ text-underline-offset:.18em; text-decoration-thickness:.08em; }
+.ico{ width:1em; height:1em; flex:none; display:inline-block; vertical-align:-.125em; }
