@@ -20,7 +20,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 - [x] Fase 0: base (estructura, vendors, fuentes, tokens, Lenis + GSAP, topbar con tema)
 - [x] Fase 1: layout estático de las 10 secciones (contenido desde `data.js`, olas, estampilla, sello)
 - [x] Fase 2: carrito y pedido por WhatsApp (falta probar el mensaje real en un teléfono)
-- [ ] Fase 3: motion base
+- [x] Fase 3: motion base (reveals, hero, marquees con velocidad, def, disco de pedidos)
 - [ ] Fase 4: pins (build y galería)
 - [ ] Fase 5: detalles (arco, wipe, física, cursor)
 - [ ] Fase 6: QA
@@ -32,6 +32,12 @@ python3 -m http.server 5173   # → http://localhost:5173
 - El drawer es un `<dialog>`: foco atrapado, Esc para cerrar, anuncios para lectores de pantalla.
 - El botón "Enviar pedido por WhatsApp" abre `wa.me/50671860485` con el mensaje armado y el total sin envío.
 - Fechas pasadas o inválidas no se envían: el mensaje dice "Para: por coordinar".
+
+## Motion (Fase 3)
+- `js/fx/reveal.js`: grupos con `data-reveal` (cascada) o `data-reveal="self"`. Solo opacity: nada sale del orden de tabulación.
+- `js/fx/marquee.js`: bandas y nombres; velocidad × scroll, se invierten al subir, se pausan fuera de pantalla.
+- `js/sections/hero.js`: intro (estado inicial puesto antes de pintar por un script en `<head>`), parallax con mouse y salida con scrub.
+- Con `prefers-reduced-motion` no corre nada de esto: queda el layout estático y el muro de nombres completo.
 
 ## Vendors (copiados de npm, sin CDN)
 gsap 3.15.1 (ScrollTrigger, SplitText, CustomEase) · lenis 1.3.30 · matter-js 0.20.0

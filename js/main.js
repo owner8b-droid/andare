@@ -2,6 +2,8 @@
 import { CONFIG, HAY_IA } from "./data.js";
 import { renderAll } from "./render.js";
 import { initCart } from "./cart.js";
+import { initHero } from "./sections/hero.js";
+import { initSectionMotion } from "./sections/motion.js";
 
 const { gsap, ScrollTrigger, SplitText, CustomEase, Lenis } = window;
 const root = document.documentElement;
@@ -45,7 +47,8 @@ function initMotion() {
 // §6.2: la topbar toma el tema de la sección que pasa por debajo
 function initTopbarTheme(motion) {
   const sections = document.querySelectorAll("[data-theme]");
-  const set = (t) => { if (root.dataset.topbar !== t) root.dataset.topbar = t; };
+  const bar = document.querySelector(".topbar");
+  const set = (t) => { if (bar && bar.dataset.tb !== t) bar.dataset.tb = t; };
   // valor por defecto primero: los triggers lo corrigen si se recarga a mitad de página
   set(sections[0]?.dataset.theme || "verde");
   if (motion) {
@@ -97,6 +100,11 @@ function init() {
   const motion = initMotion();
   initTopbarTheme(motion);
   initCart({ lenis: () => lenis });
+  if (motion && !reduce) {
+    root.classList.add("has-motion");
+    initHero({ finePointer });
+    initSectionMotion();
+  }
   // Fases siguientes: secciones (hero, build, gallery, names, plan, end), carrito y fx.
   if (motion && document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 }

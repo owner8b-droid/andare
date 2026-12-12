@@ -1,24 +1,24 @@
 /* Componentes globales: topbar, pill, btn, stamp, stamp-card, edge-wave, band (marquee),
    card, polaroid, placeholder, chips, stepper. El carrito llega en la Fase 2. */
 
-/* ---------- colores de la topbar según la sección (html[data-topbar]) ---------- */
-:root,
-:root[data-topbar="verde"]{
+/* ---------- colores de la topbar según la sección (.topbar[data-tb], acotado para no recalcular todo el documento) ---------- */
+.topbar,
+.topbar[data-tb="verde"]{
   --tb-pill-bg:var(--crema);   --tb-pill-fg:var(--verde-osc); --tb-dot:var(--lima);
   --tb-cta-bg:var(--lima);     --tb-cta-fg:var(--verde-osc);
   --tb-ring:var(--crema);
 }
-:root[data-topbar="crema"]{
+.topbar[data-tb="crema"]{
   --tb-pill-bg:var(--verde);   --tb-pill-fg:var(--crema);     --tb-dot:var(--lima);
   --tb-cta-bg:var(--rosa-texto); --tb-cta-fg:var(--crema);
   --tb-ring:var(--verde);
 }
-:root[data-topbar="lima"]{
+.topbar[data-tb="lima"]{
   --tb-pill-bg:var(--verde-osc); --tb-pill-fg:var(--crema);   --tb-dot:var(--lima);
   --tb-cta-bg:var(--crema);    --tb-cta-fg:var(--verde-osc);
   --tb-ring:var(--verde-osc);
 }
-:root[data-topbar="rosa"]{
+.topbar[data-tb="rosa"]{
   --tb-pill-bg:var(--verde-osc); --tb-pill-fg:var(--crema);   --tb-dot:var(--lima);
   --tb-cta-bg:var(--rosa-texto); --tb-cta-fg:var(--crema);
   --tb-ring:var(--verde-osc);
@@ -137,7 +137,8 @@
 
 /* ---------- sello giratorio (§6.5) ---------- */
 .stamp{ position:relative; width:var(--stamp-size, 150px); aspect-ratio:1; }
-.stamp svg{ width:100%; height:100%; overflow:visible; animation:spin 18s linear infinite; }
+.stamp__spin{ position:absolute; inset:0; animation:spin 18s linear infinite; }
+.stamp svg{ width:100%; height:100%; overflow:visible; }
 .stamp text{ font-family:var(--f-display); font-weight:700; font-size:17.5px; letter-spacing:.06em; fill:currentColor; }
 .stamp__icon{ position:absolute; inset:27%; width:46%; height:46%; }
 @keyframes spin{ to{ transform:rotate(360deg); } }
