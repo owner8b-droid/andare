@@ -6,7 +6,7 @@ export const CONFIG = {
   whatsappLabel: "7186-0485",
   instagram: "https://www.instagram.com/an_da.re/",
   instagramHandle: "@an_da.re",
-  uberEats: null,     // POR CONFIRMAR: URL de la tienda
+  uberEats: "https://www.ubereats.com/store/andare-san-jose-cr/hYuvBGp1V-mOLL79MrODmg",  // confirmado 12-dic-2026
   pedidosYa: null,    // POR CONFIRMAR: URL de la tienda
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Para%C3%ADso%2C+Cartago",
   zona: "Paraíso, Cartago",

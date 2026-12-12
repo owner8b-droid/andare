@@ -66,7 +66,8 @@ Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
 - [ ] Horario de pedidos y entregas → `CONFIG.horario`; anticipación → `CONFIG.anticipacion`
 - [ ] Zonas y costo de envío
 - [ ] Formas de pago (¿SINPE Móvil?) → `CONFIG.pagos`
-- [ ] URLs de Uber Eats y PedidosYa → `CONFIG.uberEats`, `CONFIG.pedidosYa`
+- [x] URL de Uber Eats → `CONFIG.uberEats` (confirmada el 12-dic-2026)
+- [ ] URL de PedidosYa → `CONFIG.pedidosYa`
 - [ ] Vigencia de precios del meal prep (post de abril) → `MENU.mealprepVigente`
 - [ ] Vigencia de los packs → `MENU.packsVigente`
 - [ ] ¿Venden medio kilo? → `CONFIG.medioKilo`
