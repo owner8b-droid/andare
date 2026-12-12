@@ -1,0 +1,22 @@
+/* Fuentes auto-hospedadas (OFL), subset latino en woff2.
+   Barlow Condensed lleva un glifo ₡ (U+20A1) agregado: la fuente original no lo trae. */
+@font-face{
+  font-family:"Unbounded";
+  src:url("../assets/fonts/unbounded-var.woff2") format("woff2");
+  font-weight:200 900; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Barlow Condensed";
+  src:url("../assets/fonts/barlow-condensed-800.woff2") format("woff2");
+  font-weight:800; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Nunito Sans";
+  src:url("../assets/fonts/nunito-sans-var.woff2") format("woff2");
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Kaushan Script";
+  src:url("../assets/fonts/kaushan-script.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+}

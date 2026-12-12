@@ -1,0 +1,31 @@
+/* Secciones. Fase 0: fondos por tema y esqueleto con altos de referencia.
+   El layout de cada sección llega en la Fase 1. */
+.section{ position:relative; isolation:isolate; }
+[data-theme="verde"]{ background:var(--verde);       color:var(--crema);     --k-color:var(--lima-texto); }
+[data-theme="crema"]{ background:var(--crema-fondo); color:var(--verde-osc); --k-color:var(--rosa-texto); }
+[data-theme="lima"] { background:var(--lima);        color:var(--verde-osc); --k-color:var(--verde-osc); }
+[data-theme="rosa"] { background:var(--rosa-suave);  color:var(--verde-osc); --k-color:var(--verde-osc); }
+
+/* esqueleto Fase 0 */
+.stub{
+  min-height:var(--h,100vh); display:flex; flex-direction:column; justify-content:center; gap:18px;
+  padding:calc(var(--topbar-h) + 40px) var(--gutter) 64px;
+}
+.stub__meta{ font-family:var(--f-cond); font-weight:800; font-size:18px; letter-spacing:.02em; opacity:.6; text-transform:uppercase; }
+.s-hero.stub{ min-height:100vh; min-height:100svh; }
+.s-marquee.stub{ --h:40vh; }
+.s-def.stub{ --h:120vh; }
+.s-build.stub{ --h:150vh; }
+.s-gallery.stub{ --h:150vh; }
+.s-names.stub{ --h:100vh; }
+.s-plan.stub{ --h:150vh; }
+.s-pedidos.stub{ --h:100vh; }
+.s-visit.stub{ --h:110vh; }
+.s-end.stub{ --h:100vh; }
+
+/* muestra de roles tipográficos (solo Fase 0) */
+.specimen{ display:grid; gap:14px; max-width:1100px; }
+.specimen > *{ min-width:0; }
+.specimen .h1{ font-size:var(--fs-h1); line-height:.85; }
+.specimen .price{ font-size:var(--fs-cond); color:var(--lima); }
+.specimen .sig{ font-size:clamp(28px,4vw,56px); color:var(--lima); }

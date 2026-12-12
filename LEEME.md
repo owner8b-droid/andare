@@ -1,0 +1,72 @@
+# ANDARE · propuesta visual (Structura)
+
+Landing de una sola página para **ANDARE** (@an_da.re), comida saludable y variada en Paraíso, Cartago.
+HTML/CSS/JS plano, sin build. El brief completo está en `CLAUDE.md`.
+
+## Ver en local
+Los módulos ES no corren con `file://`. Levantá un servidor en la raíz:
+
+```sh
+python3 -m http.server 5173   # → http://localhost:5173
+```
+(o Live Server en VS Code)
+
+## Dónde se cambia qué
+- **Precios, platos, links y datos del negocio:** `js/data.js` (`CONFIG` y `MENU`). Es la única fuente.
+- **Colores y tipografía:** `css/tokens.css`.
+- Un link con `null` en `CONFIG` (Uber Eats, PedidosYa) no se muestra.
+
+## Estado por fase
+- [x] Fase 0: base (estructura, vendors, fuentes, tokens, Lenis + GSAP, topbar con tema)
+- [ ] Fase 1: layout estático de las 10 secciones
+- [ ] Fase 2: carrito y pedido por WhatsApp
+- [ ] Fase 3: motion base
+- [ ] Fase 4: pins (build y galería)
+- [ ] Fase 5: detalles (arco, wipe, física, cursor)
+- [ ] Fase 6: QA
+- [ ] Fase 7: entrega
+
+## Vendors (copiados de npm, sin CDN)
+gsap 3.15.1 (ScrollTrigger, SplitText, CustomEase) · lenis 1.3.30 · matter-js 0.20.0
+
+## Fuentes (OFL, subset latino woff2)
+Unbounded (variable 200–900) · Barlow Condensed 800 · Nunito Sans (variable 400–700) · Kaushan Script.
+Barlow Condensed **no trae el glifo ₡**: se le agregó uno (la C con dos trazos) antes de hacer el subset.
+Unbounded y Nunito Sans llevan el flag OVERLAP en sus glifos (lo exigen los rasterizadores de macOS en fuentes variables). La muesca de la E de Unbounded es parte del diseño de la fuente.
+Ninguna de las 4 trae ✿ ✱ ●, y Barlow/Nunito no traen → ↗: separadores de marquee, flechas y puntos van como **SVG inline**.
+
+## Contraste
+`--rosa` (#E5337E) sobre crema da 3.70:1, así que solo va en texto grande o rellenos.
+Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
+`--lima` sobre verde (3.26:1) solo va en texto grande.
+
+---
+
+## POR CONFIRMAR con el dueño
+- [ ] Dirección exacta o punto de retiro → `CONFIG.direccion`
+- [ ] Horario de pedidos y entregas → `CONFIG.horario`; anticipación → `CONFIG.anticipacion`
+- [ ] Zonas y costo de envío
+- [ ] Formas de pago (¿SINPE Móvil?) → `CONFIG.pagos`
+- [ ] URLs de Uber Eats y PedidosYa → `CONFIG.uberEats`, `CONFIG.pedidosYa`
+- [ ] Vigencia de precios del meal prep (post de abril) → `MENU.mealprepVigente`
+- [ ] Vigencia de los packs → `MENU.packsVigente`
+- [ ] ¿Venden medio kilo? → `CONFIG.medioKilo`
+- [ ] Precio de loncheras infantiles y del plan nutricional
+- [ ] Logo original en alta (SVG o PNG grande) → `assets/brand/logo.png` (hoy: `logo-placeholder.svg`)
+- [ ] Re-muestrear la paleta del logo original y volver a medir contraste
+- [ ] Aprobación del copy *(propuesto)*: definición de diccionario, "RICO DE VERDAD.", "¡A COMEEER!"
+
+## Assets pendientes (IA para reemplazar por fotos reales)
+Todos los ítems con `ia:true` en `js/data.js`. Mientras quede alguno, el footer muestra "Imágenes de referencia".
+
+| Archivo | Tipo | Medida |
+|---|---|---|
+| `img/chicken-fit`, `beef-balance`, `chicken-bowl`, `green-bowl`, `plato-ejecutivo`, `tostada-aguacate`, `pancakes` | foto 45° | 1200×1500 |
+| `img/pinto-andare` | foto cenital | 1200×1500 |
+| `img/avena-{banana,frutos-rojos,tropical,manzana}` | foto lateral | 1000×1250 |
+| `img/mealprep` | foto cenital | 1600×1200 |
+| `img/pack-{dupla,5-proteinas,easy}` | foto 45° | 1000×1250 |
+| `img/loncheras` | foto 45° | 1200×900 |
+| `cut/bowl-hero` | recorte 3/4 | 1400 px |
+| `cut/bowl-vacio`, `cut/capa-{base,proteina,vegetales,semillas,salsa}` | recortes cenitales | 1200 px |
+| `cut/{aguacate,tomate,brocoli,garbanzo,fresa,albahaca,limon,granola}` | recortes | 600 px |

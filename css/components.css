@@ -1,0 +1,87 @@
+/* Componentes globales. Fase 0: topbar y pills.
+   Pendientes (Fase 1): btn, stamp, stamp-card, edge-wave, marquee, card, polaroid, cart. */
+
+/* ---------- colores de la topbar según la sección (html[data-topbar]) ---------- */
+:root,
+:root[data-topbar="verde"]{
+  --tb-pill-bg:var(--crema);   --tb-pill-fg:var(--verde-osc); --tb-dot:var(--lima);
+  --tb-cta-bg:var(--lima);     --tb-cta-fg:var(--verde-osc);
+  --tb-ring:var(--crema);
+}
+:root[data-topbar="crema"]{
+  --tb-pill-bg:var(--verde);   --tb-pill-fg:var(--crema);     --tb-dot:var(--lima);
+  --tb-cta-bg:var(--rosa-texto); --tb-cta-fg:var(--crema);
+  --tb-ring:var(--verde);
+}
+:root[data-topbar="lima"]{
+  --tb-pill-bg:var(--verde-osc); --tb-pill-fg:var(--crema);   --tb-dot:var(--lima);
+  --tb-cta-bg:var(--crema);    --tb-cta-fg:var(--verde-osc);
+  --tb-ring:var(--verde-osc);
+}
+:root[data-topbar="rosa"]{
+  --tb-pill-bg:var(--verde-osc); --tb-pill-fg:var(--crema);   --tb-dot:var(--lima);
+  --tb-cta-bg:var(--rosa-texto); --tb-cta-fg:var(--crema);
+  --tb-ring:var(--verde-osc);
+}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed; inset:0 0 auto; z-index:100; height:var(--topbar-h);
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px;
+  padding-inline:var(--gutter); pointer-events:none;
+}
+.topbar > *{ pointer-events:auto; }
+/* la topbar no vive dentro de una sección: el foco sigue el tema activo */
+.topbar :focus-visible{ outline-color:var(--tb-ring); }
+
+.topbar__logo{
+  justify-self:start; display:block; width:58px; aspect-ratio:1; border-radius:50%;
+  transform:rotate(-6deg); transition:transform .5s var(--ease-out);
+  box-shadow:0 0 0 3px var(--tb-ring), 0 10px 24px -12px rgb(0 0 0 / .45);
+  background:var(--crema); overflow:hidden;
+}
+.topbar__logo:hover{ transform:rotate(4deg) scale(1.04); }
+.topbar__logo img{ width:100%; height:100%; object-fit:cover; }
+
+.pill{
+  --pill-bg:var(--tb-pill-bg); --pill-fg:var(--tb-pill-fg);
+  display:inline-flex; align-items:center; gap:.6em; min-height:44px;
+  padding:0 18px; border-radius:999px; border:0;
+  background:var(--pill-bg); color:var(--pill-fg);
+  font-family:var(--f-display); font-weight:600; font-size:13px; letter-spacing:.04em;
+  text-transform:uppercase; text-decoration:none; white-space:nowrap;
+  transition:background-color .35s var(--ease-out), color .35s var(--ease-out), transform .22s var(--ease-out);
+}
+.pill:active{ transform:translateY(1px) scale(.97); transition-duration:.08s; }
+.pill svg{ width:1em; height:1em; flex:none; }
+
+.topbar__status{ justify-self:center; }
+.topbar__status .dot{
+  width:9px; height:9px; border-radius:50%; background:var(--tb-dot); flex:none;
+  outline:1.5px solid var(--verde-osc); outline-offset:0; /* que el punto lima se lea sobre crema */
+  box-shadow:0 0 0 0 color-mix(in srgb, var(--tb-dot) 60%, transparent);
+  animation:dot-pulse 1.8s var(--ease-out) infinite;
+  transition:background-color .35s var(--ease-out);
+}
+@keyframes dot-pulse{
+  0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--tb-dot) 65%, transparent); }
+  80%,100%{ box-shadow:0 0 0 10px color-mix(in srgb, var(--tb-dot) 0%, transparent); }
+}
+
+.topbar__cta{
+  justify-self:end; --pill-bg:var(--tb-cta-bg); --pill-fg:var(--tb-cta-fg);
+}
+.topbar__cta svg{ transition:transform .3s var(--ease-out); }
+.topbar__cta:hover svg{ transform:translate(2px,-2px); }
+
+@media (max-width:760px){
+  .topbar__logo{ width:48px; }
+  .pill{ padding:0 14px; font-size:12px; }
+  .topbar__status{ display:none; }
+  .topbar{ grid-template-columns:1fr auto; }
+}
+.topbar__cta .cta-short{ display:none; }
+@media (max-width:380px){
+  .topbar__cta .cta-long{ display:none; }
+  .topbar__cta .cta-short{ display:inline; }
+}

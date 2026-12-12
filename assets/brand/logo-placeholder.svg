@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Espacio para el logo de ANDARE">
+  <rect width="512" height="512" fill="#F6F3E8"/>
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#3D6B2A" stroke-width="10" stroke-dasharray="22 16"/>
+  <text x="256" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="64" fill="#3D6B2A">LOGO</text>
+  <text x="256" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#3D6B2A">brand/logo.png</text>
+  <text x="256" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#3D6B2A">512×512</text>
+</svg>

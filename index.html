@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-CR" class="no-js" data-topbar="verde">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANDARE · Comida saludable y variada en Paraíso, Cartago</title>
+  <meta name="description" content="Almuerzos, desayunos, vasitos de avena y meal prep por kilo en Paraíso, Cartago. Armá tu pedido y te llega listo a WhatsApp. Pedidos anticipados y entrega a domicilio.">
+  <meta name="theme-color" content="#3D6B2A">
+  <meta property="og:title" content="ANDARE · Comé rico, sentite bien">
+  <meta property="og:description" content="Comida saludable y variada en Paraíso, Cartago. Armá tu pedido y te llega a WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/gsap/CustomEase.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===== Topbar (§4.11) ===== -->
+  <header class="topbar">
+    <a class="topbar__logo" href="#inicio" aria-label="ANDARE, ir al inicio">
+      <!-- POR CONFIRMAR: logo original en alta → assets/brand/logo.png -->
+      <img src="assets/brand/logo-placeholder.svg" alt="" width="58" height="58">
+    </a>
+    <p class="pill topbar__status">
+      <span class="dot" aria-hidden="true"></span>
+      Pedidos por WhatsApp
+    </p>
+    <a class="pill topbar__cta" data-wa="¡Hola ANDARE! Quiero hacer un pedido." href="https://wa.me/50671860485" target="_blank" rel="noopener">
+      <span class="cta-long">Pedí por WhatsApp</span><span class="cta-short">Pedí</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>
+      <span class="visually-hidden">(se abre WhatsApp)</span>
+    </a>
+  </header>
+
+  <main id="contenido">
+    <!-- Fase 0: esqueleto de las 10 secciones con su tema, para probar la topbar. -->
+    <section id="inicio" class="section s-hero stub" data-theme="verde" aria-labelledby="t-hero">
+      <p class="stub__meta">01 · s-hero · verde</p>
+      <div class="specimen">
+        <p class="kicker">Comida saludable · Y variada · Paraíso · Cartago</p>
+        <h1 id="t-hero" class="display h1">Andare</h1>
+        <p class="cond price num">Chicken Fit ₡3.900 · Pack Easy ₡22.000</p>
+        <p class="script sig">comé rico, sentite bien</p>
+        <p>Alimentarte bien también puede ser delicioso, accesible y práctico.</p>
+      </div>
+    </section>
+
+    <section class="section s-marquee stub" data-theme="verde" aria-label="Lo que hacemos">
+      <p class="stub__meta">02 · s-marquee · verde</p>
+    </section>
+
+    <section class="section s-def stub" data-theme="crema" aria-labelledby="t-def">
+      <p class="stub__meta">03 · s-def · crema</p>
+      <p class="kicker">Verbo · casi italiano</p>
+      <h2 id="t-def" class="display">Andare</h2>
+    </section>
+
+    <section class="section s-build stub" data-theme="rosa" aria-labelledby="t-build">
+      <p class="stub__meta">04 · s-build · rosa-suave</p>
+      <p class="kicker">Bowls · Almuerzos</p>
+      <h2 id="t-build" class="display">Un bowl Andare, así de simple.</h2>
+    </section>
+
+    <section class="section s-gallery stub" data-theme="crema" aria-labelledby="t-gallery">
+      <p class="stub__meta">05 · s-gallery · crema</p>
+      <p class="kicker">Menú Andare</p>
+      <h2 id="t-gallery" class="display">Rico de verdad.</h2>
+    </section>
+
+    <section class="section s-names stub" data-theme="verde" aria-labelledby="t-names">
+      <p class="stub__meta">06 · s-names · verde</p>
+      <p class="kicker">Menú semanal</p>
+      <h2 id="t-names" class="display">Veinte nombres, un solo consejo:</h2>
+    </section>
+
+    <section class="section s-plan stub" data-theme="crema" aria-labelledby="t-plan">
+      <p class="stub__meta">07 · s-plan · crema</p>
+      <p class="kicker">Sinónimo: semana resuelta</p>
+      <h2 id="t-plan" class="display">Meal prep y packs</h2>
+    </section>
+
+    <section class="section s-pedidos stub" data-theme="lima" aria-labelledby="t-pedidos">
+      <p class="stub__meta">08 · s-pedidos · lima</p>
+      <p class="kicker">La cocina recibe pedidos</p>
+      <h2 id="t-pedidos" class="display">Pedidos</h2>
+    </section>
+
+    <section class="section s-visit stub" data-theme="verde" aria-labelledby="t-visit">
+      <p class="stub__meta">09 · s-visit · verde</p>
+      <p class="kicker">Andare, desde</p>
+      <h2 id="t-visit" class="display">Paraíso de Cartago</h2>
+    </section>
+
+    <section class="section s-end stub" data-theme="verde" aria-labelledby="t-end">
+      <p class="stub__meta">10 · s-end · verde</p>
+      <h2 id="t-end" class="display">¡A comeeer!</h2>
+      <p><small data-ia-note>Imágenes de referencia</small> · © 2026 ANDARE · Sitio por Structura</p>
+    </section>
+  </main>
+</body>
+</html>

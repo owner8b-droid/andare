@@ -1,0 +1,40 @@
+/* Tokens de ANDARE. Colores aproximados del logo: re-muestrear del archivo original cuando llegue.
+   Contraste medido (WCAG):
+   crema/verde 5.67 · verde-osc/lima 5.99 · verde-osc/rosa-suave 7.70 · verde-osc/crema 10.41
+   rosa/crema 3.70 → solo texto grande o relleno · rosa-texto/crema 5.29 → texto chico
+   lima/verde 3.26 → solo texto grande (≥24px, o ≥19px bold) · lima-texto/verde 4.71 → kickers */
+:root{
+  --verde:#3D6B2A;
+  --verde-osc:#22401A;
+  --lima:#A3C83C;
+  --lima-texto:#D4E88A;  /* lima para texto chico sobre verde: 4.71:1 */
+  --rosa:#E5337E;
+  --rosa-texto:#C2185B;
+  --rosa-suave:#F6C6D8;
+  --crema:#F6F3E8;
+  --crema-fondo:#EEEADC;
+  --tierra:#5A3B1E;
+
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-cond:"Barlow Condensed", "Unbounded", "Arial Narrow", system-ui, sans-serif;
+  --f-text:"Nunito Sans", "Unbounded", Arial, system-ui, sans-serif;
+  --f-script:"Kaushan Script", cursive;
+
+  --gutter:clamp(16px,4vw,56px);
+  --radius:22px;
+  --topbar-h:76px;
+  --wave:clamp(14px,1.6vw,26px);
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+
+  /* escala tipográfica */
+  --fs-h1:clamp(40px,16vw,300px);
+  --fs-h2:clamp(40px,7.4vw,112px);
+  --fs-h3:clamp(26px,3.6vw,48px);
+  --fs-kicker:clamp(13px,1.05vw,15px);
+  --fs-body:clamp(16px,1.15vw,18px);
+  --fs-cond:clamp(28px,4.4vw,64px);
+}
+@media (max-width:760px){
+  :root{ --topbar-h:64px; }
+}
