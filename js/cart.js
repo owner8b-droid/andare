@@ -78,7 +78,8 @@ export const cart = {
     emit({ id, ...meta });
   },
   add(id, dir = 1, meta) { const it = ITEMS[id]; if (it) this.set(id, this.get(id) + dir * stepOf(it), meta); },
-  clear() { state.items.clear(); emit({ cleared: true }); },
+  clear() { const snap = [...state.items]; state.items.clear(); emit({ cleared: true }); return snap; },
+  restore(snap) { state.items.clear(); for (const [id, q] of snap) state.items.set(id, q); emit({ restored: true }); },
   lines() { return [...state.items].map(([id, qty]) => ({ ...ITEMS[id], qty })); },
   total() { return this.lines().reduce((s, l) => s + l.qty * l.precio, 0); },
   count() { return state.items.size; },
@@ -294,10 +295,23 @@ export function initCart({ lenis } = {}) {
       || (cart.count() ? fab : menuTarget);
     requestAnimationFrame(() => target?.focus({ preventScroll: target === menuTarget }));
   });
+  // Vaciar con "Deshacer" durante 6 s
+  const undo = dialog.querySelector("[data-cart-undo]");
+  const undoBtn = dialog.querySelector("[data-cart-undo-btn]");
+  let snap = null, undoT;
   dialog.querySelector("[data-cart-clear]").addEventListener("click", () => {
-    cart.clear();
-    announce("Vaciaste el pedido.");
-    dialog.querySelector("[data-cart-browse]").focus();
+    snap = cart.clear();
+    undo.hidden = false;
+    announce("Vaciaste el pedido. Podés deshacerlo.");
+    undoBtn.focus();
+    clearTimeout(undoT);
+    undoT = setTimeout(() => { undo.hidden = true; snap = null; }, 6000);
+  });
+  undoBtn.addEventListener("click", () => {
+    if (!snap) return;
+    cart.restore(snap); snap = null; undo.hidden = true; clearTimeout(undoT);
+    announce(`Pedido recuperado. ${resumen()}`);
+    dialog.querySelector("[data-cart-send]").focus();
   });
   dialog.querySelector("[data-cart-browse]").addEventListener("click", (e) => {
     e.preventDefault();

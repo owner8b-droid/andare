@@ -1,6 +1,11 @@
 /* Reset, roles tipográficos, utilidades y reduced-motion */
 *,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html{
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  /* el foco nunca queda debajo de la topbar ni del carrito flotante */
+  scroll-padding-top:calc(var(--topbar-h) + 12px);
+  scroll-padding-bottom:calc(58px + max(18px, env(safe-area-inset-bottom)) + 16px);
+}
 body{
   margin:0; min-height:100vh;
   background:var(--verde); color:var(--crema);
@@ -15,6 +20,8 @@ h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{ margin:0; }
 a{ color:inherit; }
 button,input,select,textarea{ font:inherit; color:inherit; }
 button{ cursor:pointer; }
+a, button, summary, label, input, .stepper{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+p, li, dd{ text-wrap:pretty; }
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
   outline:3px solid var(--lima); outline-offset:3px; border-radius:6px;
 }
@@ -27,12 +34,12 @@ button{ cursor:pointer; }
 .display{
   font-family:var(--f-display); font-weight:800; text-transform:uppercase;
   line-height:.9; letter-spacing:-.01em; font-size:var(--fs-h2);
-  text-wrap:balance;
+  text-wrap:balance; font-feature-settings:"case";
 }
 .kicker{
   font-family:var(--f-display); font-weight:600; text-transform:uppercase;
   font-size:var(--fs-kicker); letter-spacing:.04em; line-height:1.2;
-  color:var(--k-color, var(--lima-texto));
+  color:var(--k-color, var(--lima-texto)); font-feature-settings:"case";
 }
 .cond{
   font-family:var(--f-cond); font-weight:800; text-transform:uppercase;

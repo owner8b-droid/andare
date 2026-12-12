@@ -123,7 +123,7 @@ function packs(el) {
     <li class="polaroid" style="--r:${PACK_TILT[i % 3]}deg">
       <article aria-labelledby="pk-${it.id}">
         <div class="polaroid__media">${media(it.img, it.nombre, { sizes: "(max-width:760px) 80vw, 28vw" })}</div>
-        <p class="sticker cond num" aria-label="Precio ${fmt(it.precio)}">${fmt(it.precio)}</p>
+        <p class="sticker cond num"><span class="visually-hidden">Precio </span>${fmt(it.precio)}</p>
         <h4 id="pk-${it.id}" class="polaroid__name cond">${esc(it.nombre)}</h4>
         <p class="polaroid__desc">${esc(it.desc)}</p>
         ${addBtn(it)}
@@ -135,7 +135,7 @@ const CAT = { proteinas: "Proteínas", cerdo: "Cerdo", arroces: "Arroces", espec
 function mealprep(el) {
   const step = CONFIG.medioKilo ? 0.5 : 1;
   el.innerHTML = Object.entries(MENU.mealprep).map(([cat, items], ci) => `
-    <details class="mp"${ci === 0 ? " open" : ""}>
+    <details class="mp">
       <summary class="mp__sum">
         <span class="mp__cat display">${CAT[cat] || cat}</span>
         <span class="mp__count cond num">${items.length} ${items.length === 1 ? "opción" : "opciones"}</span>
@@ -160,7 +160,7 @@ function mealprep(el) {
 const DIAS = [["lun", "Lunes"], ["mar", "Martes"], ["mie", "Miércoles"], ["jue", "Jueves"], ["vie", "Viernes"], ["sab", "Sábado"], ["dom", "Domingo"]];
 function horario(el) {
   if (!CONFIG.horario) {
-    el.innerHTML = `<p class="pedidos__horario">Horario: <a data-wa="¡Hola ANDARE! ¿Cuál es el horario de pedidos y entregas?" href="https://wa.me/${CONFIG.whatsapp}">consultá por WhatsApp</a></p>`;
+    el.innerHTML = `<p class="pedidos__horario">Horario: <a class="link-arrow" data-wa="¡Hola ANDARE! ¿Cuál es el horario de pedidos y entregas?" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">consultá por WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>`;
     return;
   }
   const hoy = DIAS[(new Date().getDay() + 6) % 7][0];

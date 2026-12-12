@@ -11,9 +11,11 @@ export async function initReveals(root = document, yieldFn = null) {
   for (const el of root.querySelectorAll("[data-reveal]")) {
     const targets = el.dataset.reveal === "self" ? [el] : [...el.children].filter((c) => !c.hidden);
     if (!targets.length) continue;
+    // sin transición CSS mientras GSAP maneja el transform (si no, los botones quedan a mitad de camino)
+    gsap.set(targets, { transition: "none" });
     const tw = gsap.from(targets, {
       opacity: 0, y: 40, scale: 0.96, filter: "blur(8px)",
-      duration: 0.9, ease: "andare", stagger: 0.06, clearProps: "filter",
+      duration: 0.9, ease: "andare", stagger: 0.06, clearProps: "filter,transition",
       scrollTrigger: { trigger: el, start: "top 86%", once: true },
     });
     el.addEventListener("focusin", () => { if (tw.progress() < 1) { tw.scrollTrigger?.kill(); tw.progress(1); } });
@@ -54,8 +56,11 @@ export function revealChars(el, { trigger = el, start = "top 82%", stagger = 0.0
   SplitText.create(el, {
     type: "words,chars", mask: "words", autoSplit: true, aria: ariaFor(el),
     onSplit(self) {
+      // las máscaras dejan aire para tildes y para ¡ ¿; una palabra nunca se corta
+      self.masks.forEach((m) => { m.style.padding = ".22em .06em .24em"; m.style.margin = "-.22em -.06em -.24em"; });
+      gsap.set(self.words, { whiteSpace: "nowrap" });
       return gsap.from(self.chars, {
-        yPercent: 110, rotation: 6, duration: 0.8, ease, stagger,
+        yPercent: 140, rotation: 6, duration: 0.8, ease, stagger,
         scrollTrigger: { trigger, start, once: true }, ...from,
       });
     },

@@ -3,6 +3,8 @@
 const { gsap, ScrollTrigger } = window;
 
 let velocity = 0;   // px/s suavizado
+let idle = 0;       // ms sin scroll: las pistas se detienen solas (WCAG 2.2.2)
+const root = document.documentElement;
 let scrollDir = 1;  // 1 bajando, −1 subiendo
 const tracks = new Set();
 let tickerOn = false;
@@ -21,7 +23,12 @@ function ensureTicker() {
   });
   gsap.ticker.add((time, dt) => {
     velocity *= 0.92; // decae cuando el scroll se detiene
-    const boost = 1 + Math.min(Math.abs(velocity) / 300, 6);
+    idle = Math.abs(velocity) > 5 ? 0 : idle + dt;
+    // deriva base que se apaga entre 2,5 s y 4 s sin scroll; el scroll la reactiva y la acelera
+    const drift = idle < 2500 ? 1 : Math.max(0, 1 - (idle - 2500) / 1500);
+    root.classList.toggle("is-still", drift === 0);
+    if (drift === 0 && Math.abs(velocity) <= 5) return;
+    const boost = drift + Math.min(Math.abs(velocity) / 300, 6);
     for (const t of tracks) {
       if (!t.active) continue;
       t.x += (t.speed * t.dir * scrollDir * boost * dt) / 1000;

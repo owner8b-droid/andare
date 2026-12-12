@@ -44,6 +44,7 @@ export function initBuild({ lenis }) {
       scrollTrigger: {
         trigger: pin, pin: true, start: "top top", end: desktop ? "+=350%" : "+=220%",
         scrub: 0.6, refreshPriority: 10, anticipatePin: 1,
+        pinType: desktop ? "transform" : "fixed",  // transform evita el layout shift; en táctil nativo, fixed no tiembla
         onToggle: (self) => sec.classList.toggle("is-live", self.isActive),
       },
     });

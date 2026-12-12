@@ -19,7 +19,7 @@ export function initGallery({ lenis }) {
       x: () => -dist(), ease: "none",
       scrollTrigger: {
         trigger: pin, pin: true, start: "top top", end: () => "+=" + dist(),
-        scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 9, anticipatePin: 1,
+        scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 9, anticipatePin: 1, pinType: "transform",
         onUpdate: (self) => skew && skew(gsap.utils.clamp(-6, 6, self.getVelocity() / -300)),
         onToggle: (self) => sec.classList.toggle("is-live", self.isActive),
       },

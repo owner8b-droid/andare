@@ -140,7 +140,12 @@ function init() {
     deferMotion();               // el resto, después del primer frame y en tareas cortas
   }
   // Fases siguientes: secciones (hero, build, gallery, names, plan, end), carrito y fx.
-  if (motion && document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => {
+    // el texto en arco del sello se mide con la fuente de respaldo: volver a maquetarlo con Unbounded
+    const tp = document.querySelector(".stamp textPath");
+    if (tp) tp.textContent = tp.textContent;
+    if (motion) ScrollTrigger.refresh();
+  });
 }
 
 init();
