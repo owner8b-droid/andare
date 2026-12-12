@@ -95,6 +95,22 @@ function bindConfig() {
   document.querySelectorAll("[data-ia-note]").forEach((el) => { el.hidden = !HAY_IA; });
 }
 
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+const yieldTask = () => (window.scheduler?.yield ? window.scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+
+async function deferMotion() {
+  await nextFrame();
+  initBuild({ lenis: () => lenis });
+  await yieldTask();
+  initGallery({ lenis: () => lenis });
+  await yieldTask();
+  await initSectionMotion();   // cede entre bloques y termina con ScrollTrigger.refresh()
+  await yieldTask();
+  initWipe();
+  if (finePointer) initCursor();
+  lazyPhysics();
+}
+
 // §6.10: Matter.js se carga solo cuando el cierre se acerca
 function lazyPhysics() {
   const end = document.querySelector(".s-end");
@@ -120,13 +136,8 @@ function init() {
   initCart({ lenis: () => lenis });
   if (motion && !reduce) {
     root.classList.add("has-motion");
-    initHero({ finePointer });
-    initBuild({ lenis: () => lenis });
-    initGallery({ lenis: () => lenis });
-    initSectionMotion();
-    initWipe();
-    if (finePointer) initCursor();
-    lazyPhysics();
+    initHero({ finePointer });   // lo único que se ve en el primer viewport: va ya
+    deferMotion();               // el resto, después del primer frame y en tareas cortas
   }
   // Fases siguientes: secciones (hero, build, gallery, names, plan, end), carrito y fx.
   if (motion && document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());

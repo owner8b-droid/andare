@@ -2,11 +2,11 @@
 // Matter.js se carga solo cuando la sección se acerca. El puntero lo manejamos nosotros
 // (sin Matter.Mouse, que bloquea la rueda y el scroll táctil).
 const INGREDIENTES = [
-  { src: "assets/cut/aguacate.svg", size: 1.15 },
-  { src: "assets/cut/tomate.svg", size: 0.75 },
-  { src: "assets/cut/fresa.svg", size: 0.85 },
-  { src: "assets/cut/garbanzo.svg", size: 0.5 },
-  { src: "assets/cut/limon.svg", size: 0.8 },
+  { src: "assets/cut/aguacate-400.webp", size: 1.15 },
+  { src: "assets/cut/tomate-400.webp", size: 0.75 },
+  { src: "assets/cut/fresa-400.webp", size: 0.85 },
+  { src: "assets/cut/garbanzo-400.webp", size: 0.5 },
+  { src: "assets/cut/limon-400.webp", size: 0.8 },
 ];
 
 export function initPhysics({ coarse = false } = {}) {

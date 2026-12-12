@@ -79,8 +79,8 @@ Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
 ## Placeholders actuales
 - **Fotos** (`img/*`): bloque de color con ilustración de línea y el nombre de archivo final con su medida. Los dibuja `js/render.js` (`media()`).
   Cuando subas una foto, guardala como `assets/img/<nombre>-600.webp` y `-1200.webp` y agregá `"img/<nombre>"` a `ASSETS_LISTOS` en `js/render.js`.
-- **Recortes** (`cut/*`): ilustraciones SVG propias en `assets/cut/*.svg` (bowl del hero, capas cenitales del build, ingredientes).
-  Al reemplazarlas por recortes reales en WebP, cambiá la extensión en `index.html`.
+- **Recortes** (`cut/*`): ilustraciones propias, rasterizadas a WebP con alfa (`assets/cut/*-{400,600,700,1200,1400}.webp`); los SVG fuente están en `assets/cut/src/`.
+  Para reemplazarlas por recortes reales, exportá los WebP con los mismos nombres y medidas.
 - **Íconos, motivo, flor-sol, mapa y dibujos de línea:** `assets/svg/` (originales, no son placeholders).
 
 ## Assets pendientes (IA para reemplazar por fotos reales)

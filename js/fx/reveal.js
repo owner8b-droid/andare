@@ -21,11 +21,24 @@ export async function initReveals(root = document, yieldFn = null) {
   }
 }
 
+// aria-label solo es válido en encabezados: en un <p> dejamos una copia para lectores de pantalla
+// y ocultamos la versión partida.
+function ariaFor(el) {
+  if (/^H[1-6]$/.test(el.tagName)) return "auto";
+  if (!el.previousElementSibling?.classList.contains("sr-copy")) {
+    const copy = document.createElement("span");
+    copy.className = "visually-hidden sr-copy";
+    copy.textContent = el.textContent.trim();
+    el.before(copy);
+  }
+  return "hidden";
+}
+
 // Reveal por líneas con máscara (def, títulos largos)
 export function revealLines(el, { trigger = el, start = "top 80%", stagger = 0.08 } = {}) {
   if (!el) return;
   SplitText.create(el, {
-    type: "lines", mask: "lines", autoSplit: true, aria: "auto",
+    type: "lines", mask: "lines", autoSplit: true, aria: ariaFor(el),
     onSplit(self) {
       return gsap.from(self.lines, {
         yPercent: 105, duration: 0.9, ease: "andare", stagger,
@@ -39,7 +52,7 @@ export function revealLines(el, { trigger = el, start = "top 80%", stagger = 0.0
 export function revealChars(el, { trigger = el, start = "top 82%", stagger = 0.035, ease = "andare", from = {} } = {}) {
   if (!el) return;
   SplitText.create(el, {
-    type: "words,chars", mask: "words", autoSplit: true, aria: "auto",
+    type: "words,chars", mask: "words", autoSplit: true, aria: ariaFor(el),
     onSplit(self) {
       return gsap.from(self.chars, {
         yPercent: 110, rotation: 6, duration: 0.8, ease, stagger,

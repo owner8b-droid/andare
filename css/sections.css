@@ -210,6 +210,7 @@
 .s-build.is-pinned .build__ctas{ margin-top:10px; gap:8px; }
 .s-build.is-pinned .build__ctas .btn{ min-height:46px; font-size:12px; padding:0 16px; }
 .build__ctas{ transition:opacity .4s var(--ease-out); }
+.build__ctas:focus-within{ transition-duration:0s; }
 .s-build.is-pinned:not(.is-done) .build__ctas:not(:focus-within):not(:hover){ opacity:.55; }
 .s-build.is-pinned.is-done .build__ctas .btn{ animation:cta-pop .5s var(--ease-out) both; }
 .s-build.is-pinned.is-done .build__ctas .btn + .btn{ animation-delay:.08s; }

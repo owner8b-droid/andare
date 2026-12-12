@@ -20,7 +20,7 @@ export async function initSectionMotion() {
   if (rows) {
     // nombres en arco (§6.8): ∩ en la primera fila, ∪ en la segunda
     rows.querySelectorAll(".names__row").forEach((row, r) =>
-      row.querySelectorAll(".name").forEach((n) => arc(n, r ? -0.3 : 0.3, { rotate: 9 })));
+      row.querySelectorAll(".name").forEach((n) => arc(n, r ? -0.3 : 0.3, { rotate: 9, aria: "none" })));
     rows.classList.add("is-marquee");
     rows.querySelectorAll(".names__track").forEach((t, i) => marquee(t, { dir: i ? 1 : -1, speed: 50 }));
   }
