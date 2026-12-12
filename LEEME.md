@@ -19,12 +19,19 @@ python3 -m http.server 5173   # → http://localhost:5173
 ## Estado por fase
 - [x] Fase 0: base (estructura, vendors, fuentes, tokens, Lenis + GSAP, topbar con tema)
 - [x] Fase 1: layout estático de las 10 secciones (contenido desde `data.js`, olas, estampilla, sello)
-- [ ] Fase 2: carrito y pedido por WhatsApp
+- [x] Fase 2: carrito y pedido por WhatsApp (falta probar el mensaje real en un teléfono)
 - [ ] Fase 3: motion base
 - [ ] Fase 4: pins (build y galería)
 - [ ] Fase 5: detalles (arco, wipe, física, cursor)
 - [ ] Fase 6: QA
 - [ ] Fase 7: entrega
+
+## Cómo funciona el pedido
+- `js/cart.js`: estado en `localStorage` (`andare:pedido:v1`, con respaldo en memoria), sincronizado entre pestañas.
+- "+ Agregar" suma 1 unidad. El meal prep va por kilo (paso de 1 kg; con `CONFIG.medioKilo = true` pasa a 0,5 kg).
+- El drawer es un `<dialog>`: foco atrapado, Esc para cerrar, anuncios para lectores de pantalla.
+- El botón "Enviar pedido por WhatsApp" abre `wa.me/50671860485` con el mensaje armado y el total sin envío.
+- Fechas pasadas o inválidas no se envían: el mensaje dice "Para: por coordinar".
 
 ## Vendors (copiados de npm, sin CDN)
 gsap 3.15.1 (ScrollTrigger, SplitText, CustomEase) · lenis 1.3.30 · matter-js 0.20.0

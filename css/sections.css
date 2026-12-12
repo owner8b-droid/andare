@@ -227,7 +227,7 @@
 .gallery__end{ display:grid; gap:18px; padding:8px 4px; }
 .gallery__end-title{ font-size:clamp(44px,5.4vw,84px); color:var(--rosa-texto); max-width:8ch; }
 .gallery__end-alt{ font-size:16px; max-width:32ch; }
-.gallery__end-arrow{ width:72px; height:72px; color:var(--verde); transform:rotate(30deg); justify-self:end; stroke-width:1.6; }
+.gallery__end-cta{ justify-self:start; background:none; border-top:0; border-left:0; border-right:0; padding:0 0 4px; cursor:pointer; }
 
 /* ======================================================================
    06 · NOMBRES
@@ -476,7 +476,7 @@
 }
 
 .footer{ position:relative; z-index:2; background:var(--verde-osc); color:var(--crema); }
-.footer__in{ display:grid; gap:18px; justify-items:start; padding-block:36px 40px; }
+.footer__in{ display:grid; gap:18px; justify-items:start; padding-block:36px 104px; }
 .footer__logo{ width:64px; height:64px; border-radius:50%; transform:rotate(-6deg); box-shadow:0 0 0 3px var(--crema); }
 .footer__links{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 26px; font-family:var(--f-display); font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:.03em; }
 .footer__links a{ display:inline-flex; min-height:44px; align-items:center; text-decoration:none; border-bottom:2px solid var(--lima); }

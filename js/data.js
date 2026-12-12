@@ -53,10 +53,10 @@ export const MENU = {
   ],
 
   avena: [
-    { id: "avena-banana", nombre: "Banana & Canela", desc: "Avena, banano, canela y chía.", precio: 1800, unidad: "u", img: img("avena-banana"), ia: true },
-    { id: "avena-frutos-rojos", nombre: "Frutos Rojos", desc: "Avena, yogur y fresas.", precio: 2000, unidad: "u", img: img("avena-frutos-rojos"), ia: true },
-    { id: "avena-tropical", nombre: "Tropical", desc: "Avena, mango y chía.", precio: 1800, unidad: "u", img: img("avena-tropical"), ia: true },
-    { id: "avena-manzana", nombre: "Manzana & Canela", desc: "Avena, manzana, canela y semillas.", precio: 1800, unidad: "u", img: img("avena-manzana"), ia: true },
+    { id: "avena-banana", nombre: "Banana & Canela", pedido: "Vasito de avena Banana & Canela", desc: "Avena, banano, canela y chía.", precio: 1800, unidad: "u", img: img("avena-banana"), ia: true },
+    { id: "avena-frutos-rojos", nombre: "Frutos Rojos", pedido: "Vasito de avena Frutos Rojos", desc: "Avena, yogur y fresas.", precio: 2000, unidad: "u", img: img("avena-frutos-rojos"), ia: true },
+    { id: "avena-tropical", nombre: "Tropical", pedido: "Vasito de avena Tropical", desc: "Avena, mango y chía.", precio: 1800, unidad: "u", img: img("avena-tropical"), ia: true },
+    { id: "avena-manzana", nombre: "Manzana & Canela", pedido: "Vasito de avena Manzana & Canela", desc: "Avena, manzana, canela y semillas.", precio: 1800, unidad: "u", img: img("avena-manzana"), ia: true },
   ],
 
   // Post del 3-abr ("menú actualizado"): CONFIRMAR que los precios sigan vigentes.

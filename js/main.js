@@ -1,6 +1,7 @@
 // ANDARE: arranque. Lenis + GSAP, tema de la topbar e init de secciones.
 import { CONFIG, HAY_IA } from "./data.js";
 import { renderAll } from "./render.js";
+import { initCart } from "./cart.js";
 
 const { gsap, ScrollTrigger, SplitText, CustomEase, Lenis } = window;
 const root = document.documentElement;
@@ -95,6 +96,7 @@ function init() {
   bindConfig();
   const motion = initMotion();
   initTopbarTheme(motion);
+  initCart({ lenis: () => lenis });
   // Fases siguientes: secciones (hero, build, gallery, names, plan, end), carrito y fx.
   if (motion && document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 }

@@ -48,6 +48,19 @@
     </a>
   </header>
 
+  <!-- ===== Carrito flotante (§4.11) ===== -->
+
+  <div class="fab-wrap" role="region" aria-label="Tu pedido">
+  <p class="visually-hidden" aria-live="polite" data-cart-live></p>
+  <button class="fab press" type="button" data-fab hidden aria-haspopup="dialog">
+    <svg class="ico fab__ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-bolsa"/></svg>
+    <span class="fab__label">Tu pedido</span>
+    <span class="fab__count cond num" data-fab-count>0</span>
+    <span class="fab__total cond num" data-fab-total>₡0</span>
+  </button>
+  </div>
+
+
   <!-- filtro duotono verde/crema para el wipe del plan -->
   <svg class="visually-hidden" aria-hidden="true" focusable="false">
     <filter id="duo" color-interpolation-filters="sRGB">
@@ -204,7 +217,7 @@
     </section>
 
     <!-- ===== 05 · GALERÍA ===== -->
-    <section id="menu" class="section s-gallery edge-wave" data-theme="crema" aria-labelledby="t-gallery">
+    <section id="menu" tabindex="-1" class="section s-gallery edge-wave" data-theme="crema" aria-labelledby="t-gallery">
       <div class="s-gallery__pin">
         <p class="gallery__ghost" aria-hidden="true">Saludable</p>
         <header class="gallery__head wrap">
@@ -397,5 +410,70 @@
       <p class="footer__legal">© 2026 ANDARE · <span data-ia-note>Imágenes de referencia · </span>Sitio por Structura</p>
     </div>
   </footer>
+
+  <dialog class="drawer" data-cart aria-labelledby="drawer-title" data-lenis-prevent>
+    <div class="drawer__in">
+      <header class="drawer__head">
+        <h2 id="drawer-title" class="display drawer__title">Tu pedido <span class="drawer__count cond num" data-cart-count></span></h2>
+        <button class="drawer__close press" type="button" data-cart-close aria-label="Cerrar el pedido">
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-cerrar"/></svg>
+        </button>
+      </header>
+      <p class="visually-hidden" aria-live="polite" data-cart-live-in></p>
+
+      <div class="drawer__body">
+        <div class="drawer__empty" data-cart-empty>
+          <svg class="drawer__empty-ico" aria-hidden="true" focusable="false"><use href="assets/svg/platos.svg#p-bowl"/></svg>
+          <p class="drawer__empty-t display">Todavía no agregaste nada</p>
+          <p>Marcá lo que querés con <b>+ Agregar</b> y te armamos el mensaje para WhatsApp con el total.</p>
+          <a class="btn btn--verde press" href="#menu" data-cart-browse>Ver el menú</a>
+        </div>
+
+        <ul class="lines" role="list" data-cart-lines data-cart-filled></ul>
+
+        <div class="drawer__sum" data-cart-filled>
+          <p class="drawer__total"><span>Total</span> <b class="cond num" data-cart-total>₡0</b></p>
+          <p class="drawer__note">El costo de envío se confirma por WhatsApp.</p>
+        </div>
+
+        <form class="order" data-cart-form data-cart-filled novalidate>
+          <fieldset class="order__set">
+            <legend class="order__legend display">Tus datos</legend>
+            <div class="field">
+              <label for="o-nombre">Nombre</label>
+              <input id="o-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="¿A nombre de quién?">
+            </div>
+            <fieldset class="field field--radios">
+              <legend>Entrega</legend>
+              <label class="radio"><input type="radio" name="entrega" value="a domicilio" checked><span>A domicilio <small>(costo adicional)</small></span></label>
+              <label class="radio"><input type="radio" name="entrega" value="coordinar por WhatsApp"><span>Lo coordinamos por WhatsApp</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="o-zona">Zona o dirección</label>
+              <input id="o-zona" name="zona" type="text" autocomplete="street-address" maxlength="160" placeholder="Ej.: Paraíso centro, 200 m norte del parque">
+            </div>
+            <div class="field">
+              <label for="o-fecha">¿Para cuándo?</label>
+              <input id="o-fecha" name="fecha" type="date" aria-describedby="o-fecha-hint">
+              <small class="field__hint" id="o-fecha-hint" data-fecha-hint aria-live="polite">Los pedidos son anticipados. Si no elegís fecha, la coordinamos por WhatsApp.</small>
+            </div>
+            <div class="field">
+              <label for="o-notas">Notas <small>(opcional)</small></label>
+              <textarea id="o-notas" name="notas" rows="2" maxlength="300" placeholder="Alergias, sin cebolla, hora aproximada…"></textarea>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <footer class="drawer__foot" data-cart-filled>
+        <a class="btn btn--lima press drawer__send" data-cart-send href="https://wa.me/50671860485" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-whatsapp"/></svg>
+          <span>Enviar pedido por WhatsApp</span>
+          <span class="visually-hidden"> (se abre WhatsApp con el mensaje listo)</span>
+        </a>
+        <button class="drawer__clear press" type="button" data-cart-clear>Vaciar pedido</button>
+      </footer>
+    </div>
+  </dialog>
 </body>
 </html>

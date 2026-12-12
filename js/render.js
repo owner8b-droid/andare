@@ -1,5 +1,6 @@
 // Render de contenido desde data.js: galería, avena, nombres, packs, meal prep, botones y placeholders.
 import { CONFIG, MENU, GALERIA, ITEMS, PILARES, fmt } from "./data.js";
+import { resetFlash, fmtQty } from "./cart.js";
 
 // Assets reales ya subidos (nombre base, sin extensión). Mientras un nombre no esté acá,
 // se dibuja un placeholder con el archivo final y la medida exacta.
@@ -78,7 +79,7 @@ function gallery(el) {
       <p class="display gallery__end-title">¡Pedí el tuyo!</p>
       <p class="gallery__end-alt">¿Algo más clásico? <b>${esc(clasico.nombre)}</b>: ${esc(clasico.desc)}</p>
       <div class="card__foot"><span class="price-pill cond num">${fmt(clasico.precio)}</span>${addBtn(clasico)}</div>
-      ${icon("flecha", "ico gallery__end-arrow")}
+      <button type="button" class="link-arrow gallery__end-cta" data-open-cart aria-haspopup="dialog">Ver tu pedido ${icon("flecha")}</button>
     </div>
   </li>`;
 }
@@ -93,6 +94,7 @@ function avena(root) {
     <label class="chip"><input type="radio" name="avena" value="${it.id}"${i === 0 ? " checked" : ""}><span>${esc(it.nombre)}</span></label>`).join(""));
   const show = (id) => {
     const it = ITEMS[id];
+    resetFlash(btn);
     fig.innerHTML = media(it.img, `Vasito de avena ${it.nombre}`);
     desc.textContent = it.desc;
     price.textContent = fmt(it.precio);
@@ -145,10 +147,10 @@ function mealprep(el) {
           <span class="mp__name">${esc(it.nombre)}</span>
           <span class="mp__lead" aria-hidden="true"></span>
           <span class="mp__price cond num">${fmt(it.precio)}<small>/kg</small></span>
-          <div class="stepper" role="group" aria-label="Cantidad de ${esc(it.nombre)} en kilos" data-step="${step}" data-id="${it.id}">
-            <button type="button" class="stepper__btn press" data-dec aria-label="Quitar ${step} kg">${icon("menos")}</button>
-            <output class="stepper__val cond num" aria-live="polite">0 kg</output>
-            <button type="button" class="stepper__btn press" data-inc aria-label="Agregar ${step} kg">${icon("mas")}</button>
+          <div class="stepper" role="group" aria-label="Cantidad de ${esc(it.nombre)} en kilos" data-id="${it.id}" data-ctx="page">
+            <button type="button" class="stepper__btn press" data-dec aria-disabled="true" aria-label="Quitar ${fmtQty(step)} kg de ${esc(it.nombre)}">${icon("menos")}</button>
+            <span class="stepper__val cond num">0 kg</span>
+            <button type="button" class="stepper__btn press" data-inc aria-label="Agregar ${fmtQty(step)} kg de ${esc(it.nombre)}">${icon("mas")}</button>
           </div>
         </li>`).join("")}
       </ul>
