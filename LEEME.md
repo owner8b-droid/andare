@@ -24,7 +24,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 - [x] Fase 4: pins (build cenital con avena, galería horizontal)
 - [x] Fase 5: detalles (nombres en arco, wipe del plan, física del cierre, cursor)
 - [x] Fase 6: QA (Lighthouse, accesibilidad, contraste, teclado, reduced motion, CLS, revisión de diseño)
-- [ ] Fase 7: entrega
+- [x] Fase 7: entrega (repo `owner8b-droid/andare`, Pages en `main` / root → https://owner8b-droid.github.io/andare/)
 
 ## Cómo funciona el pedido
 - `js/cart.js`: estado en `localStorage` (`andare:pedido:v1`, con respaldo en memoria), sincronizado entre pestañas.
