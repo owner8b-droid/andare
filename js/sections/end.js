@@ -52,7 +52,8 @@ export function initPhysics({ coarse = false } = {}) {
     const ing = INGREDIENTES[k % INGREDIENTES.length];
     const size = unit() * ing.size;
     const r = size * 0.4;
-    const body = Bodies.circle(rand(r + 10, W() - r - 10), -size - k * 70, r,
+    // nacen justo arriba del borde del pozo (que recorta con overflow) y caen escalonados
+    const body = Bodies.circle(rand(r + 10, W() - r - 10), -size * 0.6 - k * 45, r,
       { restitution: 0.45, friction: 0.08, frictionAir: 0.012, density: 0.0016, sleepThreshold: 45 });
     Body.setAngle(body, Math.random() * Math.PI * 2);
     Body.setAngularVelocity(body, rand(-0.08, 0.08));
@@ -67,7 +68,7 @@ export function initPhysics({ coarse = false } = {}) {
   for (let k = 0; k < maxBodies(); k++) spawn(k);
 
   const respawn = (it) => {
-    Body.setPosition(it.body, { x: rand(it.r + 10, W() - it.r - 10), y: -2 * it.r });
+    Body.setPosition(it.body, { x: rand(it.r + 10, W() - it.r - 10), y: -1.5 * it.r });
     Body.setVelocity(it.body, { x: 0, y: 0 });
     Sleeping.set(it.body, false);
   };

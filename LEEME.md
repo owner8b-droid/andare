@@ -23,7 +23,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 - [x] Fase 3: motion base (reveals, hero, marquees con velocidad, def, disco de pedidos)
 - [x] Fase 4: pins (build cenital con avena, galería horizontal)
 - [x] Fase 5: detalles (nombres en arco, wipe del plan, física del cierre, cursor)
-- [ ] Fase 6: QA
+- [x] Fase 6: QA (Lighthouse, accesibilidad, contraste, teclado, reduced motion, CLS, revisión de diseño)
 - [ ] Fase 7: entrega
 
 ## Cómo funciona el pedido
@@ -44,6 +44,18 @@ python3 -m http.server 5173   # → http://localhost:5173
 - `js/sections/end.js`: física con Matter.js (carga diferida). Arrastre en escritorio, toque en móvil; nunca bloquea el scroll; duerme cuando todo está quieto.
 - `js/fx/cursor.js`: solo con mouse. "+ Agregar" sobre las tarjetas; un clic en la tarjeta agrega el plato (no cuenta si seleccionás texto).
 - Con `prefers-reduced-motion` no corre nada de esto: queda el layout estático y el muro de nombres completo.
+
+## Resultados de QA (12-dic-2026, sitio en vivo)
+| Prueba | Resultado |
+|---|---|
+| Lighthouse móvil (3 corridas) | Performance 98 · Accessibility 100 · Best Practices 100 · SEO 100 (TBT 110–120 ms, LCP 1,6–1,9 s, CLS 0) |
+| Lighthouse escritorio | 100 · 100 · 100 · 100 |
+| axe-core (8 configuraciones) | 0 violaciones |
+| CLS durante el scroll | escritorio 0,012 · móvil (scroll táctil) 0,006 |
+| Teclado | 73 paradas de tab, ninguna sobre un elemento invisible; drawer con foco atrapado y Esc |
+| Reduced motion | sin pins ni scrub, build como lista, galería en grilla, marquees quietos |
+
+Capturas por sección (1440×900 y 390×844): `qa/screens/` (carpeta local, no se publica).
 
 ## Vendors (copiados de npm, sin CDN)
 gsap 3.15.1 (ScrollTrigger, SplitText, CustomEase) · lenis 1.3.30 · matter-js 0.20.0
