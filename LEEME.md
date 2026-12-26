@@ -33,12 +33,20 @@ python3 -m http.server 5173   # → http://localhost:5173
 - El botón "Enviar pedido por WhatsApp" abre `wa.me/50671860485` con el mensaje armado y el total sin envío.
 - Fechas pasadas o inválidas no se envían: el mensaje dice "Para: por coordinar".
 
+## Ajustes pedidos por el cliente (26-dic-2026)
+Reemplazan lo que dice el brief en §4.4, §4.5 y §4.7:
+- Se quitaron los dos pins (build y galería). El bowl pasó a ser un acompañante pequeño del menú.
+- Orden nuevo: hero → bandas → definición → menú → **meal prep y packs** → menú semanal → plan → pedidos → visita → cierre.
+- Botón "Armá tu meal prep" en el hero. En escritorio, "Proteínas" ya viene abierta.
+- Los vasitos de avena son una tarjeta del carrusel con selector de sabor.
+- Los resultados de QA de abajo son del 12-dic, anteriores a este cambio.
+
 ## Motion (Fase 3)
 - `js/fx/reveal.js`: grupos con `data-reveal` (cascada) o `data-reveal="self"`. Solo opacity: nada sale del orden de tabulación.
 - `js/fx/marquee.js`: bandas y nombres; velocidad × scroll, se invierten al subir, se pausan fuera de pantalla.
 - `js/sections/hero.js`: intro (estado inicial puesto antes de pintar por un script en `<head>`), parallax con mouse y salida con scrub.
-- `js/sections/build.js`: pin del build (escritorio +350 %, móvil +220 %), capas que caen, paso activo, snap a puntos de reposo y panel de avena.
-- `js/sections/gallery.js`: galería horizontal con pin solo en escritorio; en móvil, fila nativa con snap.
+- `js/sections/build.js`: bowl compacto al lado del carrusel. El scroll de la página suma las capas; no hay pin.
+- `js/sections/gallery.js`: carrusel del menú con scroll horizontal nativo, flechas y arrastre (escritorio) y swipe (móvil). Nunca frena el scroll vertical.
 - `js/fx/arc-text.js`: nombres del menú semanal y títulos de tarjetas en arco (SplitText).
 - `js/sections/plan.js`: wipe duotono ↔ color con scrub.
 - `js/sections/end.js`: física con Matter.js (carga diferida). Arrastre en escritorio, toque en móvil; nunca bloquea el scroll; duerme cuando todo está quieto.
@@ -53,7 +61,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 | axe-core (8 configuraciones) | 0 violaciones |
 | CLS durante el scroll | escritorio 0,012 · móvil (scroll táctil) 0,006 |
 | Teclado | 73 paradas de tab, ninguna sobre un elemento invisible; drawer con foco atrapado y Esc |
-| Reduced motion | sin pins ni scrub, build como lista, galería en grilla, marquees quietos |
+| Reduced motion | sin scrub, bowl armado con sus 5 pasos en lista, menú en grilla, marquees quietos |
 
 Capturas por sección (1440×900 y 390×844): `qa/screens/` (carpeta local, no se publica).
 

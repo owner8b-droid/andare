@@ -100,9 +100,7 @@ const yieldTask = () => (window.scheduler?.yield ? window.scheduler.yield() : ne
 
 async function deferMotion() {
   await nextFrame();
-  initBuild({ lenis: () => lenis });
-  await yieldTask();
-  initGallery({ lenis: () => lenis });
+  initBuild();
   await yieldTask();
   await initSectionMotion();   // cede entre bloques y termina con ScrollTrigger.refresh()
   await yieldTask();
@@ -134,6 +132,9 @@ function init() {
   const motion = initMotion();
   initTopbarTheme(motion);
   initCart({ lenis: () => lenis });
+  initGallery({ reduce });
+  // abrir o cerrar una categoría mueve todo lo de abajo: recalcular los triggers
+  if (motion) document.querySelectorAll(".mp").forEach((d) => d.addEventListener("toggle", () => ScrollTrigger.refresh()));
   if (motion && !reduce) {
     root.classList.add("has-motion");
     initHero({ finePointer });   // lo único que se ve en el primer viewport: va ya

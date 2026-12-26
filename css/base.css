@@ -48,6 +48,9 @@ p, li, dd{ text-wrap:pretty; }
 .script{ font-family:var(--f-script); font-weight:400; line-height:1.05; text-transform:none; }
 .num{ font-variant-numeric:tabular-nums lining-nums; }
 
+/* secciones que reciben foco al saltar con un link: no son controles, no llevan anillo */
+section[tabindex="-1"]:focus-visible{ outline:none; }
+
 /* ---------- utilidades ---------- */
 .wrap{ width:100%; padding-inline:var(--gutter); }
 .nowrap{ white-space:nowrap; }

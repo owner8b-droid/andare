@@ -133,7 +133,10 @@
       </div>
 
       <div class="hero__foot">
-        <p class="hero__lema">Comé rico, sentite bien y disfrutá.</p>
+        <div class="hero__start">
+          <p class="hero__lema">Comé rico, sentite bien y disfrutá.</p>
+          <a class="btn btn--lima press hero__cta" href="#meal-prep"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-recipiente"/></svg><span>Armá tu meal prep</span></a>
+        </div>
         <div class="hero__order">
           <p class="kicker">Pedidos anticipados · Entrega a domicilio</p>
           <p class="script hero__script">¡Reservá tu almuerzo!</p>
@@ -182,68 +185,60 @@
       </div>
     </section>
 
-    <!-- ===== 04 · BUILD ===== -->
-    <section id="bowls" class="section s-build edge-wave" data-theme="rosa" aria-labelledby="t-build">
-      <div class="s-build__pin">
-      <div class="build__panel build__panel--bowl">
-        <header class="build__head" data-reveal>
-          <p class="kicker">Bowls · Almuerzos</p>
-          <h2 id="t-build" class="display build__title">Un bowl Andare, así de simple.</h2>
-        </header>
-
-        <div class="build__scene" aria-hidden="true">
-          <img class="build__bowl" src="assets/cut/bowl-vacio-600.webp" srcset="assets/cut/bowl-vacio-600.webp 600w, assets/cut/bowl-vacio-1200.webp 1200w" sizes="(max-width:760px) 76vw, 44vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
-          <img class="build__layer" src="assets/cut/capa-base-600.webp" srcset="assets/cut/capa-base-600.webp 600w, assets/cut/capa-base-1200.webp 1200w" sizes="(max-width:760px) 76vw, 44vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
-          <img class="build__layer" src="assets/cut/capa-proteina-600.webp" srcset="assets/cut/capa-proteina-600.webp 600w, assets/cut/capa-proteina-1200.webp 1200w" sizes="(max-width:760px) 76vw, 44vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
-          <img class="build__layer" src="assets/cut/capa-vegetales-600.webp" srcset="assets/cut/capa-vegetales-600.webp 600w, assets/cut/capa-vegetales-1200.webp 1200w" sizes="(max-width:760px) 76vw, 44vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
-          <img class="build__layer" src="assets/cut/capa-semillas-600.webp" srcset="assets/cut/capa-semillas-600.webp 600w, assets/cut/capa-semillas-1200.webp 1200w" sizes="(max-width:760px) 76vw, 44vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
-          <img class="build__layer" src="assets/cut/capa-salsa-600.webp" srcset="assets/cut/capa-salsa-600.webp 600w, assets/cut/capa-salsa-1200.webp 1200w" sizes="(max-width:760px) 76vw, 44vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
+    <!-- ===== 04 · MENÚ: carrusel libre + bowl que se arma al lado ===== -->
+    <section id="menu" tabindex="-1" class="section s-menu" data-theme="crema" aria-labelledby="t-menu">
+      <p class="gallery__ghost" aria-hidden="true">Saludable</p>
+      <header class="menu__head wrap" data-reveal>
+        <div>
+          <p class="kicker">Menú Andare</p>
+          <h2 id="t-menu" class="display">Rico de verdad.</h2>
+          <p class="gallery__hint">Almuerzos y desayunos. Agregá lo que querás y te armamos el pedido para WhatsApp.</p>
         </div>
-
-        <div class="build__side">
-          <ol class="build__steps" role="list">
-            <li class="build__step is-active"><span class="build__num cond num">01</span><span class="build__name cond">La base</span><span class="build__desc">Arroz o el carbohidrato que elijás.</span></li>
-            <li class="build__step"><span class="build__num cond num">02</span><span class="build__name cond">La proteína</span><span class="build__desc">Pollo mechado, o garbanzos y lentejas.</span></li>
-            <li class="build__step"><span class="build__num cond num">03</span><span class="build__name cond">Los vegetales</span><span class="build__desc">Frescos, variados, del día.</span></li>
-            <li class="build__step"><span class="build__num cond num">04</span><span class="build__name cond">Las semillas</span><span class="build__desc">El toque crocante.</span></li>
-            <li class="build__step"><span class="build__num cond num">05</span><span class="build__name cond">¡La salsa de la casa!</span><span class="build__desc">Lista. A comer.</span></li>
-          </ol>
-          <div class="build__bar" aria-hidden="true"><span class="build__fill"></span></div>
-          <div class="build__ctas">
-            <button class="btn btn--verde press" type="button" data-add="chicken-bowl"><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-mas"/></svg><span>Agregar Chicken Bowl</span><span class="btn__price cond num">₡4.200</span></button>
-            <button class="btn btn--crema press" type="button" data-add="green-bowl"><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-mas"/></svg><span>Agregar Green Bowl</span><span class="btn__price cond num">₡3.600</span></button>
+        <div class="menu__nav" data-gallery-nav hidden>
+          <button type="button" class="menu__arrow menu__arrow--prev press" data-prev aria-controls="menu-track" aria-label="Platos anteriores"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-flecha"/></svg></button>
+          <button type="button" class="menu__arrow press" data-next aria-controls="menu-track" aria-label="Más platos"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-flecha"/></svg></button>
+        </div>
+      </header>
+      <div class="menu__body">
+        <aside class="build" data-build aria-labelledby="t-build">
+          <div class="build__scene" aria-hidden="true">
+            <img class="build__bowl" src="assets/cut/bowl-vacio-600.webp" srcset="assets/cut/bowl-vacio-600.webp 600w, assets/cut/bowl-vacio-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
+            <img class="build__layer" src="assets/cut/capa-base-600.webp" srcset="assets/cut/capa-base-600.webp 600w, assets/cut/capa-base-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
+            <img class="build__layer" src="assets/cut/capa-proteina-600.webp" srcset="assets/cut/capa-proteina-600.webp 600w, assets/cut/capa-proteina-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
+            <img class="build__layer" src="assets/cut/capa-vegetales-600.webp" srcset="assets/cut/capa-vegetales-600.webp 600w, assets/cut/capa-vegetales-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
+            <img class="build__layer" src="assets/cut/capa-semillas-600.webp" srcset="assets/cut/capa-semillas-600.webp 600w, assets/cut/capa-semillas-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
+            <img class="build__layer" src="assets/cut/capa-salsa-600.webp" srcset="assets/cut/capa-salsa-600.webp 600w, assets/cut/capa-salsa-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
           </div>
-        </div>
-      </div>
-
-      <div class="build__panel build__panel--avena build__avena wrap" data-avena>
-        <figure class="avena__media" data-avena-media></figure>
-        <div class="avena__text">
-          <h3 class="display avena__title">Misma idea, para el desayuno</h3>
-          <p class="avena__name cond">El vasito de avena</p>
-          <fieldset class="chips" data-avena-chips>
-            <legend class="chips__legend">Elegí el sabor</legend>
-          </fieldset>
-          <p class="avena__desc" data-avena-desc aria-live="polite"></p>
-          <div class="avena__buy">
-            <span class="price-pill price-pill--big cond num" data-avena-price></span>
-            <button class="btn btn--verde press" type="button" data-avena-add data-add=""><svg class="ico" aria-hidden="true"><use href="assets/svg/iconos.svg#i-mas"/></svg><span>Agregar</span><span class="visually-hidden"></span></button>
+          <div class="build__side">
+            <h3 id="t-build" class="build__title">Un bowl Andare, así de simple.</h3>
+            <ol class="build__steps" role="list">
+              <li class="build__step"><span class="build__num cond num">01</span><span class="build__name cond">La base</span><span class="build__desc">Arroz o el carbohidrato que elijás.</span></li>
+              <li class="build__step"><span class="build__num cond num">02</span><span class="build__name cond">La proteína</span><span class="build__desc">Pollo mechado, o garbanzos y lentejas.</span></li>
+              <li class="build__step"><span class="build__num cond num">03</span><span class="build__name cond">Los vegetales</span><span class="build__desc">Frescos, variados, del día.</span></li>
+              <li class="build__step"><span class="build__num cond num">04</span><span class="build__name cond">Las semillas</span><span class="build__desc">El toque crocante.</span></li>
+              <li class="build__step"><span class="build__num cond num">05</span><span class="build__name cond">¡La salsa de la casa!</span><span class="build__desc">Lista. A comer.</span></li>
+            </ol>
+            <div class="build__bar" aria-hidden="true"><span class="build__fill"></span></div>
           </div>
-        </div>
-      </div>
+        </aside>
+        <ol id="menu-track" class="gallery__track" role="list" data-render="gallery" data-lenis-prevent-horizontal></ol>
       </div>
     </section>
 
-    <!-- ===== 05 · GALERÍA ===== -->
-    <section id="menu" tabindex="-1" class="section s-gallery edge-wave" data-theme="crema" aria-labelledby="t-gallery">
-      <div class="s-gallery__pin">
-        <p class="gallery__ghost" aria-hidden="true">Saludable</p>
-        <header class="gallery__head wrap" data-reveal>
-          <p class="kicker">Menú Andare</p>
-          <h2 id="t-gallery" class="display">Rico de verdad.</h2>
-          <p class="gallery__hint">Almuerzos y desayunos. Agregá lo que querás y te armamos el pedido para WhatsApp.</p>
-        </header>
-        <ol class="gallery__track" role="list" data-render="gallery"></ol>
+    <!-- ===== 05 · MEAL PREP Y PACKS ===== -->
+    <section id="meal-prep" tabindex="-1" class="section s-meal edge-wave" data-theme="rosa" aria-labelledby="t-meal">
+      <header class="meal__head wrap" data-reveal>
+        <h2 id="t-meal" class="display">Armá tu meal prep.</h2>
+        <p class="meal__lead">Proteínas, cerdo y arroces por kilo, listos para calentar. Marcá cuántos kilos querés de cada uno. <span class="plan__note">Precios sujetos a confirmación por WhatsApp.</span></p>
+      </header>
+      <div class="mealprep wrap" data-render="mealprep"></div>
+
+      <div class="plan__block plan__packs wrap">
+        <div class="plan__intro" data-reveal>
+          <h3 class="display plan__h">Packs</h3>
+          <p>Combos listos para la semana. <span class="plan__note">Precios sujetos a confirmación por WhatsApp.</span></p>
+        </div>
+        <ul class="packs" role="list" data-render="packs" data-reveal></ul>
       </div>
     </section>
 
@@ -285,22 +280,6 @@
           <span class="wipe__tag wipe__tag--r cond">Así te llega</span>
         </div>
       </figure>
-
-      <div class="plan__block plan__packs wrap">
-        <div class="plan__intro" data-reveal>
-          <h3 class="display plan__h">Packs</h3>
-          <p>Combos listos para la semana. <span class="plan__note">Precios sujetos a confirmación por WhatsApp.</span></p>
-        </div>
-        <ul class="packs" role="list" data-render="packs" data-reveal></ul>
-      </div>
-
-      <div class="plan__block plan__mealprep wrap">
-        <div class="plan__intro" data-reveal>
-          <h3 class="display plan__h">Meal prep por kilo</h3>
-          <p>Proteínas, cerdo y arroces listos para calentar. Marcá cuántos kilos querés de cada uno. <span class="plan__note">Precios sujetos a confirmación por WhatsApp.</span></p>
-        </div>
-        <div class="mealprep" data-render="mealprep"></div>
-      </div>
 
       <div class="loncheras wrap">
         <div class="loncheras__in" data-reveal="self">

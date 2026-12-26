@@ -17,7 +17,7 @@ export function initCursor() {
   let shown = false;
 
   const CARD = ".card:not(.card--end) .card__in, .polaroid article";
-  const HOT = "a, button, summary, label, input, textarea, [role='button']";
+  const HOT = "a, button, summary, label, input, select, textarea, [role='button']";
 
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;

@@ -74,7 +74,7 @@ function gallery(el) {
     </li>`;
   }).join("");
   const clasico = ITEMS["pinto-clasico"];
-  el.innerHTML = cards + `<li class="card card--end">
+  el.innerHTML = cards + avenaCard(GALERIA.length) + `<li class="card card--end">
     <div class="gallery__end">
       <p class="display gallery__end-title">¡Pedí el tuyo!</p>
       <p class="gallery__end-alt">¿Algo más clásico? <b>${esc(clasico.nombre)}</b>: ${esc(clasico.desc)}</p>
@@ -84,25 +84,39 @@ function gallery(el) {
   </li>`;
 }
 
+// Vasito de avena: una sola tarjeta con selector de sabor (cada sabor es un producto propio)
+function avenaCard(i) {
+  const it = MENU.avena[0];
+  return `<li class="card" style="--r:4deg;--y:1.5rem">
+    <article class="card__in" aria-labelledby="g-avena" data-avena>
+      <span class="card__num cond num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <div class="card__media">
+        <div data-avena-media></div>
+        <h3 id="g-avena" class="card__name cond">Vasito de avena</h3>
+      </div>
+      <label class="card__pick">Elegí el sabor
+        <select data-avena-pick>${MENU.avena.map((a) => `<option value="${a.id}">${esc(a.nombre)}</option>`).join("")}</select>
+      </label>
+      <p class="card__desc" data-avena-desc aria-live="polite"></p>
+      <div class="card__foot"><span class="price-pill cond num" data-avena-price></span>${addBtn(it)}</div>
+    </article>
+  </li>`;
+}
+
 function avena(root) {
-  const fs = root.querySelector("[data-avena-chips]");
-  const fig = root.querySelector("[data-avena-media]");
-  const desc = root.querySelector("[data-avena-desc]");
-  const price = root.querySelector("[data-avena-price]");
-  const btn = root.querySelector("[data-avena-add]");
-  fs.insertAdjacentHTML("beforeend", MENU.avena.map((it, i) => `
-    <label class="chip"><input type="radio" name="avena" value="${it.id}"${i === 0 ? " checked" : ""}><span>${esc(it.nombre)}</span></label>`).join(""));
-  const show = (id) => {
-    const it = ITEMS[id];
+  const pick = root.querySelector("[data-avena-pick]");
+  const btn = root.querySelector("[data-add]");
+  const show = () => {
+    const it = ITEMS[pick.value];
     resetFlash(btn);
-    fig.innerHTML = media(it.img, `Vasito de avena ${it.nombre}`);
-    desc.textContent = it.desc;
-    price.textContent = fmt(it.precio);
+    root.querySelector("[data-avena-media]").innerHTML = media(it.img, `Vasito de avena ${it.nombre}`);
+    root.querySelector("[data-avena-desc]").textContent = it.desc;
+    root.querySelector("[data-avena-price]").textContent = fmt(it.precio);
     btn.dataset.add = it.id;
     btn.querySelector(".visually-hidden").textContent = ` vasito ${it.nombre}`;
   };
-  fs.addEventListener("change", (e) => e.target.name === "avena" && show(e.target.value));
-  show(MENU.avena[0].id);
+  pick.addEventListener("change", show);
+  show();
 }
 
 function names(root) {
@@ -134,8 +148,10 @@ function packs(el) {
 const CAT = { proteinas: "Proteínas", cerdo: "Cerdo", arroces: "Arroces", especiales: "Especiales" };
 function mealprep(el) {
   const step = CONFIG.medioKilo ? 0.5 : 1;
+  // en escritorio la primera categoría ya viene abierta: los kilos se marcan sin un clic previo
+  const abrir = matchMedia("(min-width: 1100px)").matches;
   el.innerHTML = Object.entries(MENU.mealprep).map(([cat, items], ci) => `
-    <details class="mp">
+    <details class="mp"${abrir && ci === 0 ? " open" : ""}>
       <summary class="mp__sum">
         <span class="mp__cat display">${CAT[cat] || cat}</span>
         <span class="mp__count cond num">${items.length} ${items.length === 1 ? "opción" : "opciones"}</span>
