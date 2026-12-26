@@ -98,10 +98,25 @@ Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
 
 ## Placeholders actuales
 - **Fotos** (`img/*`): bloque de color con ilustración de línea y el nombre de archivo final con su medida. Los dibuja `js/render.js` (`media()`).
-  Cuando subas una foto, guardala como `assets/img/<nombre>-600.webp` y `-1200.webp` y agregá `"img/<nombre>"` a `ASSETS_LISTOS` en `js/render.js`.
+  Cuando subas una foto, guardala como `assets/img/<nombre>-<ancho>.webp` y agregá el nombre con sus anchos a `FOTOS` en `js/render.js`.
 - **Recortes** (`cut/*`): ilustraciones propias, rasterizadas a WebP con alfa (`assets/cut/*-{400,600,700,1200,1400}.webp`); los SVG fuente están en `assets/cut/src/`.
   Para reemplazarlas por recortes reales, exportá los WebP con los mismos nombres y medidas.
 - **Íconos, motivo, flor-sol, mapa y dibujos de línea:** `assets/svg/` (originales, no son placeholders).
+
+## Fotos del cliente ya puestas (26-dic-2026)
+| Archivo | Original (carpeta `andarex`) | Nota |
+|---|---|---|
+| `chicken-fit` | `…56-27.jpg` | |
+| `beef-balance` | `…56-28 5.jpg` | baja resolución (400 px): pedir original |
+| `chicken-bowl` | `…56-28 4.jpg` | baja resolución (432 px): pedir original |
+| `plato-ejecutivo` | `…56-28 3.jpg` | baja resolución (428 px). CONFIRMAR que sea este plato |
+| `tostada-aguacate` | `…56-27 3.jpg` | trae huevo y la descripción no lo menciona: CONFIRMAR |
+| `avena-banana`, `avena-frutos-rojos` | `…56-28.jpg`, `frutosrojos.jpg` | |
+| `avena-manzana`, `pinto-clasico`, `mealprep` | `…56-29 3.jpg` | recortes de la foto grupal. CONFIRMAR el pinto (trae hash brown) |
+
+Sin usar, porque no hay plato en el menú: batido verde (`…56-27 2.jpg`), bowl de salmón (`…56-29 2.jpg`), "Opciones vegetarianas" (`…56-29.jpg`).
+Siguen con placeholder: `green-bowl`, `pinto-andare`, `pancakes`, `avena-tropical`, los 3 packs y `loncheras`.
+Los `ia:true` se dejaron igual: CONFIRMAR con el dueño cuáles de estas fotos son reales.
 
 ## Assets pendientes (IA para reemplazar por fotos reales)
 Todos los ítems con `ia:true` en `js/data.js`. Mientras quede alguno, el footer muestra "Imágenes de referencia".

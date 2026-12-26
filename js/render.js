@@ -2,11 +2,20 @@
 import { CONFIG, MENU, GALERIA, ITEMS, PILARES, fmt } from "./data.js";
 import { resetFlash, fmtQty } from "./cart.js";
 
-// Assets reales ya subidos (nombre base, sin extensión). Mientras un nombre no esté acá,
-// se dibuja un placeholder con el archivo final y la medida exacta.
-export const ASSETS_LISTOS = new Set([
-  // "img/chicken-fit",
-]);
+// Fotos ya subidas: nombre → anchos disponibles (assets/img/{nombre}-{ancho}.webp), de menor a mayor.
+// Mientras un nombre no esté acá, se dibuja un placeholder con el archivo final y la medida exacta.
+export const FOTOS = {
+  "chicken-fit": [600, 1086],
+  "beef-balance": [400],
+  "chicken-bowl": [432],
+  "plato-ejecutivo": [428],
+  "pinto-clasico": [600],
+  "tostada-aguacate": [600, 920],
+  "avena-banana": [600, 1003],
+  "avena-frutos-rojos": [600, 1003],
+  "avena-manzana": [420],
+  "mealprep": [800, 1448],
+};
 
 // Placeholder: [ilustración de línea, tono de fondo, ancho, alto]
 const PH = {
@@ -15,6 +24,7 @@ const PH = {
   "chicken-bowl": ["bowl", "rosa", 1200, 1500],
   "green-bowl": ["bowl", "lima", 1200, 1500],
   "plato-ejecutivo": ["plato", "verde-osc", 1200, 1500],
+  "pinto-clasico": ["desayuno", "tierra", 1200, 1200],
   "pinto-andare": ["desayuno", "tierra", 1200, 1500],
   "tostada-aguacate": ["tostada", "lima", 1200, 1500],
   "pancakes": ["pancakes", "rosa-suave", 1200, 1500],
@@ -38,8 +48,9 @@ export function media(path, alt, { sizes = "(max-width:760px) 80vw, 30vw", lazy 
   const base = path.replace(/^assets\//, "");
   const key = base.split("/").pop();
   const [art, tono, w, h] = PH[key] || ["bowl", "verde", 1200, 1500];
-  if (ASSETS_LISTOS.has(base)) {
-    return `<img src="${path}-1200.webp" srcset="${path}-600.webp 600w, ${path}-1200.webp 1200w" sizes="${sizes}"
+  const anchos = FOTOS[key];
+  if (anchos) {
+    return `<img src="${path}-${anchos.at(-1)}.webp" srcset="${anchos.map((a) => `${path}-${a}.webp ${a}w`).join(", ")}" sizes="${sizes}"
       width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ""}>`;
   }
   return `<div class="ph ph--${tono}" role="img" aria-label="${esc(alt)} (imagen de referencia pendiente)" style="aspect-ratio:${w}/${h}">
@@ -77,6 +88,7 @@ function gallery(el) {
   el.innerHTML = cards + avenaCard(GALERIA.length) + `<li class="card card--end">
     <div class="gallery__end">
       <p class="display gallery__end-title">¡Pedí el tuyo!</p>
+      <figure class="gallery__end-media">${media(clasico.img, clasico.nombre, { sizes: "340px" })}</figure>
       <p class="gallery__end-alt">¿Algo más clásico? <b>${esc(clasico.nombre)}</b>: ${esc(clasico.desc)}</p>
       <div class="card__foot"><span class="price-pill cond num">${fmt(clasico.precio)}</span>${addBtn(clasico)}</div>
       <button type="button" class="link-arrow gallery__end-cta" data-open-cart aria-haspopup="dialog">Ver tu pedido ${icon("flecha")}</button>
@@ -236,7 +248,7 @@ export function renderAll(doc = document) {
     if (fn) fn(el);
   });
   doc.querySelectorAll("[data-media]").forEach((el) => {
-    el.innerHTML = media(`assets/img/${el.dataset.media}`, el.dataset.alt || "", { lazy: el.dataset.lazy !== "false" });
+    el.innerHTML = media(`assets/img/${el.dataset.media}`, el.dataset.alt || "", { lazy: el.dataset.lazy !== "false", ...(el.dataset.sizes && { sizes: el.dataset.sizes }) });
   });
   const av = doc.querySelector("[data-avena]");
   if (av) avena(av);

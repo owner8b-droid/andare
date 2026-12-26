@@ -46,7 +46,7 @@ export const MENU = {
   ],
 
   desayunos: [
-    { id: "pinto-clasico", nombre: "Pinto Clásico", desc: "2 huevos, salchichón, salchichas o queso fresco, tortilla y maduro.", precio: 2800, unidad: "u", img: null },
+    { id: "pinto-clasico", nombre: "Pinto Clásico", desc: "2 huevos, salchichón, salchichas o queso fresco, tortilla y maduro.", precio: 2800, unidad: "u", img: img("pinto-clasico"), ia: true },
     { id: "pinto-andare", nombre: "Pinto ANDARE", desc: "2 huevos, carne mechada, tortillas, tostada o papa hash brown y maduro.", precio: 4000, unidad: "u", img: img("pinto-andare"), ia: true },
     { id: "tostada-aguacate", nombre: "Tostada de Aguacate", desc: "Tostada fresca con aguacate, semillas y toque de limón.", precio: 3500, unidad: "u", img: img("tostada-aguacate"), ia: true },
     { id: "pancakes-fruta", nombre: "Pancakes con Fruta", desc: "Pancakes suaves con fruta fresca y miel.", precio: 4000, unidad: "u", img: img("pancakes"), ia: true },
