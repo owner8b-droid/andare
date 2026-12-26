@@ -2,6 +2,7 @@
 import { CONFIG, HAY_IA } from "./data.js";
 import { renderAll } from "./render.js";
 import { initCart } from "./cart.js";
+import { initSeo } from "./seo.js";
 import { initHero } from "./sections/hero.js";
 import { initSectionMotion } from "./sections/motion.js";
 import { initBuild } from "./sections/build.js";
@@ -129,6 +130,7 @@ function init() {
   if (finePointer) root.classList.add("has-cursor");
   renderAll();
   bindConfig();
+  initSeo();
   const motion = initMotion();
   initTopbarTheme(motion);
   initCart({ lenis: () => lenis });

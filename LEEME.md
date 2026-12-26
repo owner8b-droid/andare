@@ -140,3 +140,9 @@ Todos los ítems con `ia:true` en `js/data.js`. Mientras quede alguno, el footer
 - **https://andarecr.com** (Namecheap, vence el 26-dic-2027). `www` y `owner8b-droid.github.io/andare/` redirigen ahí.
 - DNS en Namecheap: 4 registros A en `@` (185.199.108–111.153) y CNAME `www` → `owner8b-droid.github.io`.
 - El archivo `CNAME` de la raíz conecta el dominio con GitHub Pages: no borrarlo.
+
+## SEO (26-dic-2026)
+- `js/seo.js`: datos estructurados del negocio y del menú, generados desde `data.js`. Dirección y horario se agregan solos al llenar `CONFIG`; meal prep y packs, al poner `mealprepVigente` / `packsVigente` en `true`. Al cambiar el logo, actualizar también la ruta ahí.
+- `sitemap.xml` (actualizar `lastmod` con cambios grandes), `robots.txt` y `404.html`.
+- `_config.yml` evita que este archivo se publique en andarecr.com (sigue visible en el repo).
+- Falta, con la cuenta del cliente: Perfil de Empresa en Google y Search Console (registro TXT en Namecheap + enviar el sitemap).

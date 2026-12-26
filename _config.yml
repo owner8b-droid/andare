@@ -1,0 +1,3 @@
+# GitHub Pages: las notas internas quedan en el repo, pero no se publican en andarecr.com
+exclude:
+  - LEEME.md

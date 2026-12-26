@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · ANDARE</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3D6B2A">
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml">
+  <!-- rutas absolutas: esta página se sirve en cualquier dirección que no exista -->
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <style>
+    body{ background:var(--verde); color:var(--crema); }
+    .nf{ min-height:100svh; display:grid; align-items:center; gap:32px; padding:32px var(--gutter); }
+    .nf .display{ font-size:clamp(42px,7.4vw,112px); line-height:1.08; }
+    .nf p{ margin:20px 0 0; max-width:38ch; font-size:19px; }
+    .nf__btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+    .nf__bowl{ width:min(260px,62vw); height:auto; transform:rotate(-8deg); }
+    @media (min-width:761px){ .nf{ grid-template-columns:1.5fr 1fr; } .nf__bowl{ width:100%; max-width:460px; } }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <div>
+      <h1 class="display">Este bowl está vacío.</h1>
+      <p>La página que buscás no existe o cambió de lugar. El menú sí está donde siempre.</p>
+      <div class="nf__btns">
+        <a class="btn btn--lima press" href="/#menu">Ver el menú</a>
+        <a class="btn btn--crema press" href="https://wa.me/50671860485">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+    <img class="nf__bowl" src="/assets/cut/bowl-vacio-600.webp" alt="" width="600" height="600">
+  </main>
+</body>
+</html>
