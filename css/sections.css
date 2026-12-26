@@ -178,8 +178,26 @@ html:has(.fab.is-on) .hero__foot{ padding-bottom:calc(58px + 20px); }
 .build__num{ font-size:20px; color:var(--rosa-texto); }
 .build__name{ font-size:clamp(22px,1.9vw,30px); line-height:1; }
 .build__desc{ grid-column:2; font-size:15px; line-height:1.35; }
-.build__bar{ height:8px; margin-top:12px; border-radius:99px; background:color-mix(in srgb, var(--verde-osc) 14%, transparent); overflow:hidden; }
+.build__bar{ flex:1; height:8px; border-radius:99px; background:color-mix(in srgb, var(--verde-osc) 14%, transparent); overflow:hidden; }
 .build__fill{ display:block; height:100%; background:var(--lima); border-radius:inherit; transform-origin:left; box-shadow:inset 0 0 0 1.5px var(--verde-osc); transition:transform .5s var(--ease-out); }
+.build__intro, .build__ctrl{ display:none; }  /* sin motion quedan los 5 pasos en lista */
+.build__side{ display:grid; }
+.build.is-live .build__title{ grid-row:1; }
+.build.is-live :is(.build__steps, .build__intro){ grid-area:2/1; }
+.build.is-live .build__intro{ display:block; margin:8px 0 0; font-size:16px; line-height:1.4; }
+.build.is-live .build__ctrl{ display:grid; align-items:center; margin-top:14px; }
+.build__ctrl > *{ grid-area:1/1; }
+.build__start{
+  justify-self:start; min-height:44px; padding:10px 18px; border:0; border-radius:99px; cursor:pointer;
+  background:var(--lima); color:var(--verde-osc); font:700 16px/1.2 var(--f-text); text-align:left; text-wrap:balance;
+  transition:background-color .2s var(--ease-out), transform .22s var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){ .build__start:hover{ background:var(--verde-osc); color:var(--crema); } }
+.build__nav{ display:flex; align-items:center; gap:12px; }
+.build__arrow{ flex:none; width:44px; height:44px; cursor:pointer; }
+.build__arrow .ico{ width:20px; height:20px; }
+.build.is-live .build__scene{ cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.build.is-idle .build__nav, .build:not(.is-idle) :is(.build__start, .build__intro){ visibility:hidden; }
 /* con motion: un paso a la vez, todos en la misma celda (la altura no cambia) */
 .build.is-live .build__steps{ gap:0; }
 .build.is-live .build__step{ grid-area:1/1; align-content:start; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .3s var(--ease-out), transform .3s var(--ease-out), visibility 0s .3s; }

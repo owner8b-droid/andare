@@ -45,7 +45,7 @@ Reemplazan lo que dice el brief en §4.4, §4.5 y §4.7:
 - `js/fx/reveal.js`: grupos con `data-reveal` (cascada) o `data-reveal="self"`. Solo opacity: nada sale del orden de tabulación.
 - `js/fx/marquee.js`: bandas y nombres; velocidad × scroll, se invierten al subir, se pausan fuera de pantalla.
 - `js/sections/hero.js`: intro (estado inicial puesto antes de pintar por un script en `<head>`), parallax con mouse y salida con scrub.
-- `js/sections/build.js`: bowl compacto al lado del carrusel. El scroll de la página suma las capas; no hay pin.
+- `js/sections/build.js`: bowl compacto al lado del carrusel. Arranca completo; al tocarlo se vacía y cada toque (o las flechas) suma o quita un ingrediente. No depende del scroll.
 - `js/sections/gallery.js`: carrusel del menú con scroll horizontal nativo, flechas y arrastre (escritorio) y swipe (móvil). Nunca frena el scroll vertical.
 - `js/fx/arc-text.js`: nombres del menú semanal y títulos de tarjetas en arco (SplitText).
 - `js/sections/plan.js`: wipe duotono ↔ color con scrub.

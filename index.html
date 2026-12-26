@@ -201,7 +201,7 @@
       </header>
       <div class="menu__body">
         <aside class="build" data-build aria-labelledby="t-build">
-          <div class="build__scene" aria-hidden="true">
+          <div class="build__scene">
             <img class="build__bowl" src="assets/cut/bowl-vacio-600.webp" srcset="assets/cut/bowl-vacio-600.webp 600w, assets/cut/bowl-vacio-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
             <img class="build__layer" src="assets/cut/capa-base-600.webp" srcset="assets/cut/capa-base-600.webp 600w, assets/cut/capa-base-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
             <img class="build__layer" src="assets/cut/capa-proteina-600.webp" srcset="assets/cut/capa-proteina-600.webp 600w, assets/cut/capa-proteina-1200.webp 1200w" sizes="(max-width:760px) 40vw, 26vw" loading="lazy" decoding="async" alt="" width="1200" height="1200">
@@ -218,7 +218,16 @@
               <li class="build__step"><span class="build__num cond num">04</span><span class="build__name cond">Las semillas</span><span class="build__desc">El toque crocante.</span></li>
               <li class="build__step"><span class="build__num cond num">05</span><span class="build__name cond">¡La salsa de la casa!</span><span class="build__desc">Lista. A comer.</span></li>
             </ol>
-            <div class="build__bar" aria-hidden="true"><span class="build__fill"></span></div>
+            <p class="build__intro">Cinco pasos: base, proteína, vegetales, semillas y salsa.</p>
+            <div class="build__ctrl">
+              <button type="button" class="build__start press" data-build-start>Tocá para ver cómo se hace</button>
+              <div class="build__nav">
+                <button type="button" class="menu__arrow menu__arrow--prev build__arrow press" data-build-prev aria-label="Paso anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-flecha"/></svg></button>
+                <div class="build__bar" aria-hidden="true"><span class="build__fill"></span></div>
+                <button type="button" class="menu__arrow build__arrow press" data-build-next aria-label="Paso siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/svg/iconos.svg#i-flecha"/></svg></button>
+              </div>
+            </div>
+            <p class="visually-hidden" role="status" data-build-status></p>
           </div>
         </aside>
         <ol id="menu-track" class="gallery__track" role="list" data-render="gallery" data-lenis-prevent-horizontal></ol>
