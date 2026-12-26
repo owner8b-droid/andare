@@ -92,7 +92,7 @@ Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
 - [ ] Vigencia de los packs → `MENU.packsVigente`
 - [ ] ¿Venden medio kilo? → `CONFIG.medioKilo`
 - [ ] Precio de loncheras infantiles y del plan nutricional
-- [ ] Logo original en alta (SVG o PNG grande) → `assets/brand/logo.png` (hoy: `logo-placeholder.svg`)
+- [ ] Logo original en alta (SVG o PNG grande) → `assets/brand/logo.png` (hoy: `logo-provisional.webp`, recortado del flyer de meal prep)
 - [ ] Re-muestrear la paleta del logo original y volver a medir contraste
 - [ ] Aprobación del copy *(propuesto)*: definición de diccionario, "RICO DE VERDAD.", "¡A COMEEER!"
 

@@ -557,7 +557,7 @@ html:has(.fab.is-on) .hero__foot{ padding-bottom:calc(58px + 20px); }
 
 .footer{ position:relative; z-index:2; background:var(--verde-osc); color:var(--crema); }
 .footer__in{ display:grid; gap:18px; justify-items:start; padding-block:36px 104px; }
-.footer__logo{ width:64px; height:64px; border-radius:50%; transform:rotate(-6deg); box-shadow:0 0 0 3px var(--crema); }
+.footer__logo{ width:112px; height:112px; border-radius:50%; transform:rotate(-6deg); box-shadow:0 0 0 3px var(--crema); }
 .footer__links{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 26px; font-family:var(--f-display); font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:.03em; }
 .footer__links a{ display:inline-flex; min-height:44px; align-items:center; text-decoration:none; border-bottom:2px solid var(--lima); }
 .footer__legal{ font-size:14px; opacity:.9; }

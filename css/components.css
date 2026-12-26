@@ -35,7 +35,7 @@
 .topbar :focus-visible{ outline-color:var(--tb-ring); }
 
 .topbar__logo{
-  justify-self:start; display:block; width:58px; aspect-ratio:1; border-radius:50%;
+  justify-self:start; display:block; width:66px; aspect-ratio:1; border-radius:50%;
   transform:rotate(-6deg); transition:transform .5s var(--ease-out);
   box-shadow:0 0 0 3px var(--tb-ring), 0 10px 24px -12px rgb(0 0 0 / .45);
   background:var(--crema); overflow:hidden;
@@ -75,7 +75,7 @@
 .topbar__cta:hover svg{ transform:translate(2px,-2px); }
 
 @media (max-width:760px){
-  .topbar__logo{ width:48px; }
+  .topbar__logo{ width:56px; }
   .pill{ padding:0 14px; font-size:12px; }
   .topbar__status{ display:none; }
   .topbar{ grid-template-columns:1fr auto; }
