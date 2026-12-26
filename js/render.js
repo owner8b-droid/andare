@@ -15,6 +15,15 @@ export const FOTOS = {
   "avena-frutos-rojos": [600, 1003],
   "avena-manzana": [420],
   "mealprep": [800, 1448],
+  // Recortes provisionales de los flyers: reemplazar por las fotos originales
+  "green-bowl": [460],
+  "pinto-andare": [460],
+  "pancakes": [470],
+  "avena-tropical": [430],
+  "pack-dupla": [440],
+  "pack-5-proteinas": [600],
+  "pack-easy": [480],
+  "loncheras": [678],
 };
 
 // Placeholder: [ilustración de línea, tono de fondo, ancho, alto]
@@ -36,7 +45,7 @@ const PH = {
   "pack-dupla": ["pack", "tierra", 1000, 1250],
   "pack-5-proteinas": ["pack", "verde", 1000, 1250],
   "pack-easy": ["pack", "rosa", 1000, 1250],
-  "loncheras": ["lonchera", "lima", 1200, 900],
+  "loncheras": ["lonchera", "lima", 1200, 850],
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
