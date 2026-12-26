@@ -117,7 +117,7 @@ Para texto chico en magenta se usa `--rosa-texto` (#C2185B, 5.29:1).
 Sin usar, porque no hay plato en el menú: batido verde (`…56-27 2.jpg`), bowl de salmón (`…56-29 2.jpg`), "Opciones vegetarianas" (`…56-29.jpg`).
 
 **Provisionales, recortados de los flyers de `andare2` (430–680 px): pedir las fotos originales.**
-`green-bowl`, `pinto-andare`, `pancakes`, `avena-tropical` (platos aislados del texto), `loncheras`, y los packs como collage: `pack-5-proteinas` y `pack-easy` con las fotos de su propio flyer.
+`green-bowl`, `pinto-andare`, `pancakes`, `avena-tropical` (platos aislados del texto), `loncheras`, y los packs como collage de fotos redondas (`-960.webp`, casi a tamaño real para que no se pixelen): `pack-5-proteinas` y `pack-easy` con las fotos de su propio flyer.
 `pack-dupla` no tiene flyer: usa la res y el pollo mechado del flyer de 5 proteínas. CONFIRMAR.
 Los `ia:true` se dejaron igual: CONFIRMAR con el dueño cuáles de estas fotos son reales.
 

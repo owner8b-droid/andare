@@ -20,9 +20,9 @@ export const FOTOS = {
   "pinto-andare": [460],
   "pancakes": [470],
   "avena-tropical": [430],
-  "pack-dupla": [440],
-  "pack-5-proteinas": [600],
-  "pack-easy": [480],
+  "pack-dupla": [960],
+  "pack-5-proteinas": [960],
+  "pack-easy": [960],
   "loncheras": [678],
 };
 
@@ -42,9 +42,9 @@ const PH = {
   "avena-tropical": ["vaso", "tierra", 1000, 1250],
   "avena-manzana": ["vaso", "verde", 1000, 1250],
   "mealprep": ["recipientes", "rosa", 1600, 1200],
-  "pack-dupla": ["pack", "tierra", 1000, 1250],
-  "pack-5-proteinas": ["pack", "verde", 1000, 1250],
-  "pack-easy": ["pack", "rosa", 1000, 1250],
+  "pack-dupla": ["pack", "tierra", 1200, 900],
+  "pack-5-proteinas": ["pack", "verde", 1200, 900],
+  "pack-easy": ["pack", "rosa", 1200, 900],
   "loncheras": ["lonchera", "lima", 1200, 850],
 };
 
