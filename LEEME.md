@@ -24,7 +24,7 @@ python3 -m http.server 5173   # → http://localhost:5173
 - [x] Fase 4: pins (build cenital con avena, galería horizontal)
 - [x] Fase 5: detalles (nombres en arco, wipe del plan, física del cierre, cursor)
 - [x] Fase 6: QA (Lighthouse, accesibilidad, contraste, teclado, reduced motion, CLS, revisión de diseño)
-- [x] Fase 7: entrega (repo `owner8b-droid/andare`, Pages en `main` / root → https://owner8b-droid.github.io/andare/)
+- [x] Fase 7: entrega (repo `owner8b-droid/andare`, Pages en `main` / root → https://andarecr.com/)
 
 ## Cómo funciona el pedido
 - `js/cart.js`: estado en `localStorage` (`andare:pedido:v1`, con respaldo en memoria), sincronizado entre pestañas.
@@ -135,3 +135,8 @@ Todos los ítems con `ia:true` en `js/data.js`. Mientras quede alguno, el footer
 | `cut/bowl-hero` | recorte 3/4 | 1400 px |
 | `cut/bowl-vacio`, `cut/capa-{base,proteina,vegetales,semillas,salsa}` | recortes cenitales | 1200 px |
 | `cut/{aguacate,tomate,brocoli,garbanzo,fresa,albahaca,limon,granola}` | recortes | 600 px |
+
+## Dominio (26-dic-2026)
+- **https://andarecr.com** (Namecheap, vence el 26-dic-2027). `www` y `owner8b-droid.github.io/andare/` redirigen ahí.
+- DNS en Namecheap: 4 registros A en `@` (185.199.108–111.153) y CNAME `www` → `owner8b-droid.github.io`.
+- El archivo `CNAME` de la raíz conecta el dominio con GitHub Pages: no borrarlo.
